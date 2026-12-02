@@ -41,7 +41,6 @@ void main() {
 
     expect(find.byType(ReleaseIntroScreen), findsOneWidget);
     expect(find.text(l10n.rel_onboarding_p1_headline), findsOneWidget);
-    expect(find.text(l10n.rel_onboarding_origin_note), findsOneWidget);
 
     final agree = find.text(l10n.rel_vx_intro_agree);
     await tester.scrollUntilVisible(agree, 200, scrollable: find.byType(Scrollable).first);

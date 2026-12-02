@@ -40,7 +40,6 @@
 | `rel_onboarding_p1_line2` | 考え方 2 | 他人への反応も、自分の中の再生。 |
 | `rel_onboarding_p1_line3` | 考え方 3 | それは本来のあなたではない。だから責めなくていい。 |
 | `rel_onboarding_p1_line4` | 考え方 4 | 手放して軽くなった分だけ、本来のものが入ってくる余地ができる。それを、運と呼びます。 |
-| `rel_onboarding_origin_note` | 由来の一文 | ハワイに伝わる和解と手放しの考え方に着想を得ています。 |
 | `rel_onboarding_p2_disclaimer` | 医療・治療の代わりではない旨 + つらいときは相談 | このアプリは医療機器ではなく、診断や治療を目的としたものではありません。運や出来事を約束するものでもありません。つらいときは専門家や相談窓口に相談してください。 |
 | `rel_home_crisis_banner_text` | 危機時の窓口の一文 | いま、話を聞いてくれる人がいます。 |
 | `rel_onboarding_agree_next` | 同意ボタン（別案。rel_vx_intro_agree でも可） | 同意して次へ |

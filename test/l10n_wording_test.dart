@@ -11,14 +11,12 @@ Map<String, dynamic> _arb(String lang) =>
 void main() {
   const langs = ['ja', 'en', 'es', 'pt'];
 
-  // Words that must not appear on screen or in notifications. The origin note
-  // (a credit line saying the idea comes from a Hawaiian tradition) is the one
-  // known exception: it names the tradition, never the language or the method.
+  // Words that must not appear on screen or in notifications.
   const banned = <String, List<String>>{
-    'ja': ['浄化', 'クリーニング', 'オポノポノ', 'SITH', 'ハワイ語'],
-    'en': ['cleanse', 'cleansing', 'cleaning', 'purif', 'oponopono', 'SITH', 'Hawaiian language'],
-    'es': ['limpieza', 'purific', 'oponopono', 'SITH', 'idioma hawaiano', 'lengua hawaiana'],
-    'pt': ['limpeza', 'purific', 'oponopono', 'SITH', 'idioma havaiano', 'língua havaiana'],
+    'ja': ['浄化', 'クリーニング', 'オポノポノ', 'SITH', 'ハワイ'],
+    'en': ['cleanse', 'cleansing', 'cleaning', 'purif', 'oponopono', 'SITH', 'Hawai'],
+    'es': ['limpieza', 'purific', 'oponopono', 'SITH', 'Hawái', 'hawaiano', 'hawaiana'],
+    'pt': ['limpeza', 'purific', 'oponopono', 'SITH', 'Havaí', 'havaiano', 'havaiana'],
   };
 
   test('no banned words in any user-facing string', () {

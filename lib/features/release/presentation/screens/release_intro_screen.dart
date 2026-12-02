@@ -86,7 +86,6 @@ class _ReleaseIntroScreenState extends ConsumerState<ReleaseIntroScreen> {
                 Text(line, style: lineStyle),
                 const SizedBox(height: AppSpacing.sm + 4),
               ],
-              Text(l10n.rel_onboarding_origin_note, style: RelStyles.caption.copyWith(color: p.subText)),
               const SizedBox(height: AppSpacing.lg),
               Divider(color: p.border),
               const SizedBox(height: AppSpacing.md),

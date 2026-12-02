@@ -7,10 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 const _langs = ['ja-JP', 'en-US', 'es-ES', 'pt-BR'];
 
 const _banned = <String, List<String>>{
-  'ja-JP': ['浄化', 'クリーニング', 'オポノポノ', 'SITH', 'ハワイ語'],
-  'en-US': ['cleanse', 'cleansing', 'cleaning', 'purif', 'oponopono', 'SITH', 'Hawaiian language'],
-  'es-ES': ['limpieza', 'purific', 'oponopono', 'SITH', 'idioma hawaiano', 'lengua hawaiana'],
-  'pt-BR': ['limpeza', 'purific', 'oponopono', 'SITH', 'idioma havaiano', 'língua havaiana'],
+  'ja-JP': ['浄化', 'クリーニング', 'オポノポノ', 'SITH', 'ハワイ'],
+  'en-US': ['cleanse', 'cleansing', 'cleaning', 'purif', 'oponopono', 'SITH', 'Hawai'],
+  'es-ES': ['limpieza', 'purific', 'oponopono', 'SITH', 'Hawái', 'hawaiano', 'hawaiana'],
+  'pt-BR': ['limpeza', 'purific', 'oponopono', 'SITH', 'Havaí', 'havaiano', 'havaiana'],
 };
 
 String _read(String path) => File(path).readAsStringSync().replaceAll('\r\n', '\n');

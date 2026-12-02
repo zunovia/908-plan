@@ -597,7 +597,6 @@ class _ReleaseSettingsSectionState extends ConsumerState<ReleaseSettingsSection>
           const SizedBox(height: AppSpacing.sm),
           _note(context, l10n.rel_onboarding_p2_disclaimer),
           _note(context, l10n.rel_vx_intro_on_device),
-          _note(context, l10n.rel_onboarding_origin_note),
         ],
       ),
     );
@@ -643,8 +642,6 @@ class _ReleaseSettingsSectionState extends ConsumerState<ReleaseSettingsSection>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(l10n.rel_settings_quote_source_note, style: _bodyStyle(dialogContext)),
-              const SizedBox(height: AppSpacing.sm),
-              Text(l10n.rel_onboarding_origin_note, style: _bodyStyle(dialogContext)),
             ],
           ),
         ),
