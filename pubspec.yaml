@@ -70,7 +70,7 @@ flutter_launcher_icons:
   ios: false
   image_path: "assets/images/voxna_logo.png"
   adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/voxna_logo.png"
+  adaptive_icon_foreground: "assets/images/voxna_logo_foreground.png"
 
 flutter:
   generate: true
