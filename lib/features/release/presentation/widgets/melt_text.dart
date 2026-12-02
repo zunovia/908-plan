@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import '../../../../shared/motion/motion.dart';
 
 import 'rel_styles.dart';
 
@@ -54,7 +55,7 @@ class _MeltTextState extends State<MeltText> with TickerProviderStateMixin {
   }
 
   void _setup() {
-    _reduce = relReduceMotion(context);
+    _reduce = reduceMotionOf(context);
     final runes = widget.text.runes.take(MeltText.maxChars).toList();
     _chars = runes.map(String.fromCharCode).toList();
     final seed = widget.text.hashCode;

@@ -212,7 +212,7 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   SettingTile(
                     title: l10n.settings_delete_account,
-                    titleColor: Colors.red,
+                    titleColor: Theme.of(context).colorScheme.error,
                     onTap: () => _showDeleteDialog(context, ref),
                   ),
                 ],
@@ -230,7 +230,7 @@ class SettingsScreen extends ConsumerWidget {
       child: Text(
         title,
         style: AppTypography.caption.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
     );
@@ -288,8 +288,7 @@ class SettingsScreen extends ConsumerWidget {
                 style: AppTypography.body.copyWith(
                   color: Theme.of(sheetContext)
                       .colorScheme
-                      .onSurface
-                      .withValues(alpha: 0.7),
+                      .onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -412,8 +411,7 @@ class SettingsScreen extends ConsumerWidget {
                     style: AppTypography.body.copyWith(
                       color: Theme.of(context)
                           .colorScheme
-                          .onSurface
-                          .withValues(alpha: 0.7),
+                          .onSurfaceVariant,
                       height: 1.6,
                     ),
                   ),
@@ -500,7 +498,8 @@ class SettingsScreen extends ConsumerWidget {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: Colors.red,
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
             ),
             onPressed: () async {
               Navigator.pop(dialogContext);

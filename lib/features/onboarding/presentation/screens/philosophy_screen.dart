@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../shared/widgets/zero_button.dart';
@@ -14,9 +13,7 @@ class PhilosophyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accentWarm =
-        isDark ? AppColors.darkAccentWarm : AppColors.lightAccentWarm;
+    final accentWarm = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
       body: SafeArea(
@@ -30,9 +27,7 @@ class PhilosophyScreen extends StatelessWidget {
                 child: Text(
                   '1/5',
                   style: AppTypography.caption.copyWith(
-                    color: isDark
-                        ? AppColors.darkTextMuted
-                        : AppColors.lightTextMuted,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -54,9 +49,7 @@ class PhilosophyScreen extends StatelessWidget {
                 child: Text(
                   l10n.onboarding_about_words,
                   style: AppTypography.caption.copyWith(
-                    color: isDark
-                        ? AppColors.darkTextMuted
-                        : AppColors.lightTextMuted,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

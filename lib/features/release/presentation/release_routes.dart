@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/motion/motion.dart';
 import '../domain/models.dart';
 import 'release_ui.dart';
 import 'screens/breath_screen.dart';
@@ -47,13 +48,13 @@ GoRoute releaseTabRoute({
   GoRoute full(String path, Widget Function(GoRouterState state) build) => GoRoute(
         path: path,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (_, state) => build(state),
+        pageBuilder: (_, state) => motionPage(state: state, child: build(state)),
       );
 
   return GoRoute(
     path: ReleasePaths.home,
     redirect: (_, state) => releaseIntroRedirect(state, isIntroAccepted),
-    builder: (_, __) => const ReleaseHomeScreen(),
+    pageBuilder: (_, state) => motionTabPage(state: state, child: const ReleaseHomeScreen()),
     routes: [
       full('intro', (s) => ReleaseIntroScreen(next: _q(s, 'from'))),
       full(

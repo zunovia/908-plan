@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zero_app/features/release/presentation/widgets/rel_styles.dart';
 import 'package:zero_app/features/release/presentation/widgets/word_repeater.dart';
 
 import 'release_widget_harness.dart';
 
 void main() {
-  setUpAll(() => RelStyles.plainFonts = true);
 
   Future<void> pump(
     WidgetTester tester, {

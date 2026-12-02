@@ -1,6 +1,8 @@
 import 'dart:async';
+import '../../../../shared/widgets/zero_button.dart';
 
 import 'package:flutter/material.dart';
+import '../../../../shared/motion/motion.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -189,7 +191,7 @@ class _BreathScreenState extends ConsumerState<BreathScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = RelPalette.of(context);
-    final reduce = relReduceMotion(context);
+    final reduce = reduceMotionOf(context);
     final caption = RelStyles.caption.copyWith(color: p.subText);
 
     const minSize = 120.0;
@@ -272,7 +274,7 @@ class _BreathScreenState extends ConsumerState<BreathScreen> {
                         children: [
                           if (!_running) ...[
                             Expanded(
-                              child: RelPrimaryButton(
+                              child: ZeroButton(playSound: false, 
                                 label: _started ? l10n.rel_breath_resume : l10n.rel_breath_start,
                                 onPressed: _start,
                               ),
@@ -290,7 +292,7 @@ class _BreathScreenState extends ConsumerState<BreathScreen> {
                               child: Text(l10n.rel_breath_pause),
                             ),
                             const SizedBox(width: AppSpacing.sm),
-                            Expanded(child: RelPrimaryButton(label: l10n.rel_breath_finish, onPressed: _finish)),
+                            Expanded(child: ZeroButton(playSound: false, label: l10n.rel_breath_finish, onPressed: _finish)),
                           ],
                         ],
                       ),

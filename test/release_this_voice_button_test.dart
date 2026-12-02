@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:zero_app/features/recording/presentation/widgets/mini_insight_card.dart';
 import 'package:zero_app/features/release/presentation/release_ui.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Future<AppLocalizations> pump(WidgetTester tester, List<String> tags) async {
     await tester.pumpWidget(

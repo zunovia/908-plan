@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../shared/widgets/zero_button.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../providers/release_providers.dart';
@@ -103,7 +104,7 @@ class _ReleaseIntroScreenState extends ConsumerState<ReleaseIntroScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),
-              RelPrimaryButton(label: l10n.rel_vx_intro_agree, onPressed: _saving ? null : _agree),
+              ZeroButton(playSound: false, label: l10n.rel_vx_intro_agree, onPressed: _saving ? null : _agree),
               const SizedBox(height: AppSpacing.lg),
             ],
           ),

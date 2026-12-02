@@ -25,6 +25,7 @@ import 'features/demo/presentation/screens/demo_screen.dart';
 import 'features/demo/presentation/screens/demo_report_screen.dart';
 import 'features/release/presentation/release_routes.dart';
 import 'features/release/providers/release_providers.dart';
+import 'shared/motion/motion.dart';
 import 'shared/widgets/zero_bottom_nav.dart';
 
 /// Tells the router to run `redirect` again (onboarding state changed).
@@ -85,33 +86,33 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Splash
       GoRoute(
         path: '/',
-        builder: (_, __) => const SplashScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const SplashScreen()),
       ),
 
       // Onboarding
       GoRoute(
         path: '/onboarding/philosophy',
-        builder: (_, __) => const PhilosophyScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const PhilosophyScreen()),
       ),
       GoRoute(
         path: '/onboarding/metaphor',
-        builder: (_, __) => const MetaphorScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const MetaphorScreen()),
       ),
       GoRoute(
         path: '/onboarding/mechanism',
-        builder: (_, __) => const MechanismScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const MechanismScreen()),
       ),
       GoRoute(
         path: '/onboarding/mic-permission',
-        builder: (_, __) => const MicPermissionScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const MicPermissionScreen()),
       ),
       GoRoute(
         path: '/onboarding/notification',
-        builder: (_, __) => const NotificationScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const NotificationScreen()),
       ),
       GoRoute(
         path: '/onboarding/first-recording',
-        builder: (_, __) => const FirstRecordingScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const FirstRecordingScreen()),
       ),
 
       // Main (ShellRoute + BottomNav)
@@ -120,15 +121,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: '/home',
-            builder: (_, __) => const HomeScreen(),
+            pageBuilder: (_, state) => motionTabPage(state: state, child: const HomeScreen()),
           ),
           GoRoute(
             path: '/reports',
-            builder: (_, __) => const WeeklyReportScreen(),
+            pageBuilder: (_, state) => motionTabPage(state: state, child: const WeeklyReportScreen()),
           ),
           GoRoute(
             path: '/history',
-            builder: (_, __) => const HistoryScreen(),
+            pageBuilder: (_, state) => motionTabPage(state: state, child: const HistoryScreen()),
           ),
           // 手放す（タブ + 全画面ルート。初回説明に同意するまでは説明へ）
           releaseTabRoute(
@@ -138,7 +139,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/settings',
-            builder: (_, __) => const SettingsScreen(),
+            pageBuilder: (_, state) => motionTabPage(state: state, child: const SettingsScreen()),
           ),
         ],
       ),
@@ -146,27 +147,27 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Monthly report (fullscreen)
       GoRoute(
         path: '/reports/monthly',
-        builder: (_, __) => const MonthlyReportScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const MonthlyReportScreen()),
       ),
 
       // Recording (fullscreen)
       GoRoute(
         path: '/recording',
-        builder: (_, state) {
+        pageBuilder: (_, state) {
           final durationStr = state.uri.queryParameters['duration'];
           final duration = int.tryParse(durationStr ?? '') ?? 30;
-          return RecordingScreen(durationSeconds: duration);
+          return motionPage(state: state, child: RecordingScreen(durationSeconds: duration));
         },
       ),
 
       // Demo
       GoRoute(
         path: '/demo',
-        builder: (_, __) => const DemoScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const DemoScreen()),
       ),
       GoRoute(
         path: '/demo/report',
-        builder: (_, __) => const DemoReportScreen(),
+        pageBuilder: (_, state) => motionPage(state: state, child: const DemoReportScreen()),
       ),
     ],
   );

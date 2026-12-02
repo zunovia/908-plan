@@ -3,6 +3,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import '../../../../shared/widgets/zero_button.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../data/release_repository.dart';
@@ -73,7 +74,7 @@ class ReleaseHomeScreen extends ConsumerWidget {
               Text(l10n.rel_home_first_time_hint, style: RelStyles.body.copyWith(color: p.subText)),
               const SizedBox(height: AppSpacing.md),
             ],
-            RelPrimaryButton(
+            ZeroButton(playSound: false, 
               label: l10n.rel_home_letgo,
               height: 64,
               onPressed: () => context.push(ReleasePaths.write),

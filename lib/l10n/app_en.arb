@@ -3,7 +3,7 @@
 
   "nav_home": "Home",
   "nav_reports": "Reports",
-  "nav_history": "History",
+  "nav_history": "Journal",
   "nav_settings": "Settings",
 
   "common_cancel": "Cancel",
@@ -32,6 +32,20 @@
   "onboarding_start_recording": "Start recording",
 
   "home_streak": "{count}-day streak",
+  "home_greeting_morning": "Good morning",
+  "home_greeting_afternoon": "Good afternoon",
+  "home_greeting_evening": "Good evening",
+  "home_greeting_night": "Take it easy tonight",
+  "home_prompt_eyebrow": "Today's question",
+  "home_record_label": "Record",
+  "home_score_title": "ZERO score",
+  "home_duration_label": "Recording length",
+  "home_streak_short": "{count}-day streak",
+  "@home_streak_short": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "home_start_today": "Start today",
   "home_daily_prompt_label": "Today's prompt:",
   "home_daily_prompt_quote": "\"{prompt}\"",
@@ -108,7 +122,7 @@
 
   "quiet_word_text": "\"Gently releasing\ntoday's voice.\"",
 
-  "history_title": "History",
+  "history_title": "Journal",
   "history_legend": "● = recorded  ○ = none",
   "history_empty": "No recordings yet.\nTry recording your first voice.",
   "calendar_prev_month": "Previous month",

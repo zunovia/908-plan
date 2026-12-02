@@ -70,8 +70,7 @@ class MiniInsightCard extends ConsumerWidget {
                   style: AppTypography.body.copyWith(
                     color: Theme.of(context)
                         .colorScheme
-                        .onSurface
-                        .withValues(alpha: 0.7),
+                        .onSurfaceVariant,
                   ),
                   textAlign: TextAlign.center,
                 ),

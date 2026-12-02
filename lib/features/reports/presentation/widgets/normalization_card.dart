@@ -14,7 +14,7 @@ class NormalizationCard extends StatelessWidget {
       child: Text(
         l10n.report_normalization,
         style: AppTypography.body.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
     );

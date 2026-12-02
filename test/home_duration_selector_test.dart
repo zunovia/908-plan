@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:zero_app/features/home/presentation/widgets/duration_selector.dart';
 
 /// Pixel 6a: 1080 x 2400 px at 2.625 → about 411 x 914 dp.
@@ -29,7 +28,6 @@ Future<bool> loadRealLatinMetrics(String family) async {
 void main() {
   bool? realMetrics;
 
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Future<AppLocalizations> pump(
     WidgetTester tester, {

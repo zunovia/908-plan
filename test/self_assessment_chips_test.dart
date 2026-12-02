@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:zero_app/features/recording/presentation/widgets/self_assessment_chips.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   // Same frame as RecordingScreen: Scaffold → SafeArea → the phase widget
   // (Scaffold gives its body a loose width, which is what pushed the block

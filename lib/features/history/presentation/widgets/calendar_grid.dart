@@ -113,8 +113,7 @@ class _CalendarGridState extends State<CalendarGrid> {
                         style: AppTypography.caption.copyWith(
                           color: Theme.of(context)
                               .colorScheme
-                              .onSurface
-                              .withValues(alpha: 0.4),
+                              .onSurfaceVariant,
                           fontSize: 11,
                         ),
                       ),

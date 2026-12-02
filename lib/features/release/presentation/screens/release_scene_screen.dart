@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import '../../../../shared/widgets/zero_button.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -382,7 +383,7 @@ class _ReleaseSceneScreenState extends ConsumerState<ReleaseSceneScreen> {
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.sm),
-            child: RelPrimaryButton(label: l10n.rel_cleaning_end, onPressed: _finish),
+            child: ZeroButton(playSound: false, label: l10n.rel_cleaning_end, onPressed: _finish),
           ),
         ),
         body: _loading

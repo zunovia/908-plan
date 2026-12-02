@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:zero_app/features/release/domain/models.dart';
 import 'package:zero_app/features/release/domain/release_settings.dart';
 import 'package:zero_app/features/release/data/release_db.dart';
@@ -15,7 +14,6 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('ja'));
 
   setUpAll(() async {
-    GoogleFonts.config.allowRuntimeFetching = false;
     await ReleaseHarness.open();
   });
   tearDownAll(ReleaseHarness.close);

@@ -58,8 +58,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
                     style: AppTypography.body.copyWith(
                       color: Theme.of(context)
                           .colorScheme
-                          .onSurface
-                          .withValues(alpha: 0.7),
+                          .onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),

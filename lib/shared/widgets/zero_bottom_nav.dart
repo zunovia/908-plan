@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+/// 下部タブ「ホーム / レポート / 記録 / 手放す / 設定」（M3 の NavigationBar。選んだタブがピル型に光る）。
 class ZeroBottomNav extends StatelessWidget {
   const ZeroBottomNav({super.key});
 
@@ -16,37 +17,42 @@ class ZeroBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return BottomNavigationBar(
-      currentIndex: _currentIndex(context),
-      onTap: (index) => context.go(_paths[index]),
-      items: [
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.home_outlined),
-          activeIcon: const Icon(Icons.home),
-          label: l10n.nav_home,
-        ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.bar_chart_outlined),
-          activeIcon: const Icon(Icons.bar_chart),
-          label: l10n.nav_reports,
-        ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.calendar_today_outlined),
-          activeIcon: const Icon(Icons.calendar_today),
-          label: l10n.nav_history,
-        ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.spa_outlined),
-          activeIcon: const Icon(Icons.spa),
-          label: l10n.rel_vx_tab_label,
-        ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.settings_outlined),
-          activeIcon: const Icon(Icons.settings),
-          label: l10n.nav_settings,
-        ),
-      ],
-      type: BottomNavigationBarType.fixed,
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+      ),
+      child: NavigationBar(
+        selectedIndex: _currentIndex(context),
+        onDestinationSelected: (index) => context.go(_paths[index]),
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: l10n.nav_home,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.bar_chart_outlined),
+            selectedIcon: const Icon(Icons.bar_chart),
+            label: l10n.nav_reports,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.calendar_today_outlined),
+            selectedIcon: const Icon(Icons.calendar_today),
+            label: l10n.nav_history,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.spa_outlined),
+            selectedIcon: const Icon(Icons.spa),
+            label: l10n.rel_vx_tab_label,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            label: l10n.nav_settings,
+          ),
+        ],
+      ),
     );
   }
 }

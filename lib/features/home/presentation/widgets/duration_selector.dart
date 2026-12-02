@@ -19,7 +19,7 @@ enum RecordingDuration {
   };
 }
 
-/// The 15 / 30 / 60 second choice on the home screen.
+/// The 15 / 30 / 60 second choice on the home screen (pill chips; the selected one is dark).
 ///
 /// Chips keep their natural width (the selected one is shown by its filled
 /// colour, without a checkmark, so selecting never changes its width) and sit
@@ -40,10 +40,13 @@ class DurationSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    return Wrap(
+    return Semantics(
+      container: true,
+      label: l10n.home_duration_label,
+      child: Wrap(
       alignment: WrapAlignment.center,
-      spacing: AppSpacing.xs,
-      runSpacing: AppSpacing.xs,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
       children: RecordingDuration.values.map((duration) {
         final isSelected = duration == selected;
         return ChoiceChip(
@@ -54,21 +57,27 @@ class DurationSelector extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               style: AppTypography.caption.copyWith(
-                color: isSelected ? scheme.onPrimary : scheme.onSurface,
+                color: isSelected ? scheme.onInverseSurface : scheme.onSurface,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
               ),
             ),
           ),
           selected: isSelected,
           showCheckmark: false,
           labelPadding: const EdgeInsets.symmetric(horizontal: 6),
-          selectedColor: scheme.primary,
-          backgroundColor: scheme.surfaceContainerHighest,
-          onSelected: (_) => onChanged(duration),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          materialTapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: const VisualDensity(vertical: 1),
+          selectedColor: scheme.inverseSurface,
+          backgroundColor: scheme.surfaceContainerLow,
+          side: BorderSide(
+            color: isSelected ? scheme.inverseSurface : scheme.outlineVariant,
           ),
+          onSelected: (_) => onChanged(duration),
+          shape: const StadiumBorder(),
         );
       }).toList(),
+      ),
     );
   }
 }

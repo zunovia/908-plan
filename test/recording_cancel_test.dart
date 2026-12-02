@@ -14,7 +14,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:zero_app/core/providers/audio_providers.dart';
 import 'package:zero_app/core/providers/storage_providers.dart';
 import 'package:zero_app/features/recording/presentation/screens/recording_screen.dart';
@@ -233,7 +232,6 @@ void main() {
   });
 
   group('RecordingScreen × / back', () {
-    setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
     // Opens the recording screen either with push (home) or with go
     // (onboarding first recording), from a stand-in start page.

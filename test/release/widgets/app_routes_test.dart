@@ -68,6 +68,6 @@ void main() {
     router.pop();
     await ReleaseHarness.settle(tester);
     expect(find.byType(ReleaseHomeScreen), findsOneWidget);
-    expect(tester.widget<BottomNavigationBar>(find.byType(BottomNavigationBar)).items, hasLength(5));
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).destinations, hasLength(5));
   });
 }

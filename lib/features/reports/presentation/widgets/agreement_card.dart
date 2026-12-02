@@ -17,6 +17,7 @@ class AgreementCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final onSurface = Theme.of(context).colorScheme.onSurface;
+    final onSurfaceVariant = Theme.of(context).colorScheme.onSurfaceVariant;
 
     final String body;
     if (!result.hasEnoughData) {
@@ -46,7 +47,7 @@ class AgreementCard extends StatelessWidget {
             Text(
               l10n.report_agreement_rising,
               style: AppTypography.philosophy.copyWith(
-                color: onSurface.withValues(alpha: 0.85),
+                color: onSurfaceVariant,
                 fontSize: 15,
               ),
             ),

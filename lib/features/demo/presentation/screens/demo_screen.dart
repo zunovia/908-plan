@@ -40,12 +40,12 @@ class DemoScreen extends StatelessWidget {
                 subtitle: Text(
                   l10n.demo_weekly_report,
                   style: AppTypography.caption.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 trailing: Icon(
                   Icons.chevron_right,
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 onTap: () => context.push('/demo/report'),
                 contentPadding: EdgeInsets.zero,

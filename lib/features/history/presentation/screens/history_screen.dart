@@ -38,7 +38,7 @@ class HistoryScreen extends ConsumerWidget {
             Text(
               l10n.history_legend,
               style: AppTypography.caption.copyWith(
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -57,8 +57,7 @@ class HistoryScreen extends ConsumerWidget {
                     style: AppTypography.body.copyWith(
                       color: Theme.of(context)
                           .colorScheme
-                          .onSurface
-                          .withValues(alpha: 0.5),
+                          .onSurfaceVariant,
                     ),
                     textAlign: TextAlign.center,
                   ),

@@ -25,7 +25,7 @@ class FirstRecordingScreen extends ConsumerWidget {
                 child: Text(
                   '5/5',
                   style: AppTypography.caption.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -77,7 +77,7 @@ class FirstRecordingScreen extends ConsumerWidget {
               Text(
                 l10n.onboarding_first_seconds,
                 style: AppTypography.caption.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               const Spacer(flex: 1),

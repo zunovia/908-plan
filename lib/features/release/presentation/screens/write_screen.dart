@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../shared/widgets/zero_button.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../domain/records.dart';
@@ -210,7 +211,7 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              RelPrimaryButton(
+              ZeroButton(playSound: false, 
                 label: l10n.rel_write_letgo,
                 onPressed: (_canStart && !_busy) ? () => _start(empty: false) : null,
               ),

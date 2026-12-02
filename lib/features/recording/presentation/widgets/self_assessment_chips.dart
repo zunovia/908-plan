@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/constants/app_colors.dart';
 
 enum SelfAssessment {
   calm,
@@ -32,7 +31,6 @@ class SelfAssessmentChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Scaffold gives its body a loose width, so a bare Column would shrink to
     // its widest child and sit at the left edge. Center + full width keeps
@@ -84,7 +82,7 @@ class SelfAssessmentChips extends StatelessWidget {
                 child: Text(
                   l10n.common_skip,
                   style: AppTypography.caption.copyWith(
-                    color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

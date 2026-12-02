@@ -52,7 +52,7 @@ class DayDetailCard extends StatelessWidget {
             Text(
               l10n.detail_no_recording,
               style: AppTypography.body.copyWith(
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             if (releaseCount > 0) _releaseRow(context, l10n),
@@ -91,7 +91,7 @@ class DayDetailCard extends StatelessWidget {
               child: Text(
                 l10n.detail_other_recordings(recordings.length - 1),
                 style: AppTypography.caption.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
@@ -132,7 +132,7 @@ class DayDetailCard extends StatelessWidget {
           Text(
             label,
             style: AppTypography.body.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           Text(

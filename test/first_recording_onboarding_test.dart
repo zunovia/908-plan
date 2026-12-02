@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:zero_app/app.dart';
 import 'package:zero_app/features/onboarding/providers/onboarding_provider.dart';
 
@@ -22,7 +21,6 @@ class _SlowOnboarding extends OnboardingNotifier {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   testWidgets('tap waits for the onboarding flag, then opens /recording',
       (tester) async {

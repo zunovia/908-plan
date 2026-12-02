@@ -104,8 +104,7 @@ class _QuietWordTextState extends ConsumerState<QuietWordText>
               style: AppTypography.caption.copyWith(
                 color: Theme.of(context)
                     .colorScheme
-                    .onSurface
-                    .withValues(alpha: 0.3),
+                    .onSurfaceVariant,
               ),
             ),
           ],

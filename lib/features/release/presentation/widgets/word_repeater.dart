@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import '../../../../shared/motion/motion.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import 'rel_styles.dart';
@@ -88,7 +89,7 @@ class _WordRepeaterState extends State<WordRepeater> with TickerProviderStateMix
   }
 
   void _sync() {
-    final reduce = relReduceMotion(context);
+    final reduce = reduceMotionOf(context);
     if (reduce) {
       _breath?.dispose();
       _breath = null;

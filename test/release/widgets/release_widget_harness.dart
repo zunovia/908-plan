@@ -1,6 +1,6 @@
 // 手放す画面のウィジェットテスト用の土台。
 // Hive はメモリ上の箱（ファイル IO は testWidgets の偽の時間では終わらないため）、
-// コンテンツは File から読み、google_fonts は使わない（RelStyles.plainFonts）。
+// コンテンツは File から読み。
 
 import 'dart:io';
 import 'dart:typed_data';
@@ -11,14 +11,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_ce/hive_ce.dart';
-import 'package:zero_app/core/constants/app_colors.dart';
+import 'package:zero_app/core/theme/app_theme.dart';
 import 'package:zero_app/features/release/data/release_db.dart';
 import 'package:zero_app/features/release/domain/models.dart';
 import 'package:zero_app/features/release/domain/release_settings.dart';
 import 'package:zero_app/features/release/presentation/release_routes.dart';
 import 'package:zero_app/features/release/presentation/release_tts.dart';
 import 'package:zero_app/features/release/presentation/release_ui.dart';
-import 'package:zero_app/features/release/presentation/widgets/rel_styles.dart';
 import 'package:zero_app/features/release/providers/release_providers.dart';
 import 'package:zero_app/shared/widgets/zero_bottom_nav.dart';
 
@@ -46,7 +45,6 @@ class ReleaseHarness {
 
   /// setUpAll で呼ぶ（メモリ上の 4 箱を開く）。
   static Future<void> open() async {
-    RelStyles.plainFonts = true;
     _tmp = await Directory.systemTemp.createTemp('release_widgets');
     Hive.init(_tmp!.path);
     for (final name in [
@@ -126,19 +124,8 @@ class ReleaseHarness {
     );
   }
 
-  /// テスト用の明るいテーマ（Voxna の色、google_fonts なし）。
-  static ThemeData get theme => ThemeData(
-        brightness: Brightness.light,
-        scaffoldBackgroundColor: AppColors.lightSurfacePrimary,
-        colorScheme: const ColorScheme.light(
-          surface: AppColors.lightSurfacePrimary,
-          surfaceContainerHighest: AppColors.lightSurfaceSecondary,
-          primary: AppColors.lightAccentWarm,
-          onPrimary: AppColors.lightSurfacePrimary,
-          secondary: AppColors.lightAccentCool,
-          onSurface: AppColors.lightTextPrimary,
-        ),
-      );
+  /// テスト用の明るいテーマ（Voxna の色）。
+  static ThemeData get theme => AppTheme.light;
 
   /// アプリを組み立てて表示する（アニメーションを減らす設定で）。
   static Future<GoRouter> pump(

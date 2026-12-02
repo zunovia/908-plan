@@ -28,7 +28,6 @@ void main() {
     });
 
     test('startup limits stay short', () {
-      expect(splashFontsWait, lessThanOrEqualTo(const Duration(seconds: 5)));
       expect(splashStorageWait, lessThanOrEqualTo(const Duration(seconds: 5)));
       expect(splashAuthWait, lessThanOrEqualTo(const Duration(seconds: 10)));
     });

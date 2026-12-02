@@ -189,7 +189,7 @@ class _RecordingViewState extends ConsumerState<_RecordingView> {
           Text(
             '$elapsedStr / $totalStr',
             style: AppTypography.body.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: AppSpacing.xl),

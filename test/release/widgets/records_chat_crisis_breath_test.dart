@@ -11,7 +11,6 @@ import 'package:zero_app/features/release/presentation/screens/crisis_screen.dar
 import 'package:zero_app/features/release/presentation/screens/done_screen.dart';
 import 'package:zero_app/features/release/presentation/screens/write_screen.dart';
 import 'package:zero_app/features/release/presentation/widgets/chat_bubbles.dart';
-import 'package:zero_app/features/release/presentation/widgets/rel_styles.dart';
 import 'package:zero_app/features/release/providers/release_providers.dart';
 
 import 'release_widget_harness.dart';
@@ -239,5 +238,4 @@ void main() {
     });
   });
 
-  test('plain fonts are on in widget tests', () => expect(RelStyles.plainFonts, isTrue));
 }

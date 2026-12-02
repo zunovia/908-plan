@@ -5,7 +5,6 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../shared/widgets/zero_button.dart';
 import '../widgets/text_fade_in.dart';
 
@@ -22,7 +21,6 @@ class NotificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: SafeArea(
@@ -36,7 +34,7 @@ class NotificationScreen extends StatelessWidget {
                 child: Text(
                   '4/5',
                   style: AppTypography.caption.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -62,9 +60,7 @@ class NotificationScreen extends StatelessWidget {
                 child: Text(
                   l10n.onboarding_notification_later,
                   style: AppTypography.caption.copyWith(
-                    color: isDark
-                        ? AppColors.darkTextMuted
-                        : AppColors.lightTextMuted,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

@@ -22,15 +22,15 @@ void main() {
     addTearDown(c.dispose);
     await ReleaseHarness.pump(tester, c, initialLocation: '/home');
 
-    final nav = tester.widget<BottomNavigationBar>(find.byType(BottomNavigationBar));
-    expect(nav.items, hasLength(5));
-    expect(nav.items[3].label, l10n.rel_vx_tab_label);
-    expect(nav.currentIndex, 0);
+    final nav = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(nav.destinations, hasLength(5));
+    expect((nav.destinations[3] as NavigationDestination).label, l10n.rel_vx_tab_label);
+    expect(nav.selectedIndex, 0);
 
     await tester.tap(find.text(l10n.rel_vx_tab_label));
     await ReleaseHarness.settle(tester);
     expect(find.byType(ReleaseHomeScreen), findsOneWidget);
-    expect(tester.widget<BottomNavigationBar>(find.byType(BottomNavigationBar)).currentIndex, 3);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 3);
   });
 
   testWidgets('release tab shows the intro until agreed, then home', (tester) async {

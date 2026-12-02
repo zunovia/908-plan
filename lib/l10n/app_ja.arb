@@ -3,7 +3,7 @@
 
   "nav_home": "ホーム",
   "nav_reports": "レポート",
-  "nav_history": "履歴",
+  "nav_history": "記録",
   "nav_settings": "設定",
 
   "common_cancel": "キャンセル",
@@ -35,6 +35,20 @@
   "@home_streak": {
     "placeholders": {
       "count": { "type": "int" }
+    }
+  },
+  "home_greeting_morning": "おはようございます",
+  "home_greeting_afternoon": "こんにちは",
+  "home_greeting_evening": "こんばんは",
+  "home_greeting_night": "おつかれさまです",
+  "home_prompt_eyebrow": "今日の問い",
+  "home_record_label": "録音する",
+  "home_score_title": "ZERO スコア",
+  "home_duration_label": "録音の長さ",
+  "home_streak_short": "{count}日連続",
+  "@home_streak_short": {
+    "placeholders": {
+      "count": {"type": "int"}
     }
   },
   "home_start_today": "今日から始めよう",
@@ -185,7 +199,7 @@
 
   "quiet_word_text": "「今日の声を、\nそっと手放します。」",
 
-  "history_title": "履歴",
+  "history_title": "記録",
   "history_legend": "● = 録音あり  ○ = なし",
   "history_empty": "まだ録音がありません。\n最初の声を記録してみましょう。",
   "calendar_prev_month": "前月",

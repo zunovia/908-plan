@@ -228,7 +228,7 @@ class _IntroRiveAnimationState extends State<IntroRiveAnimation>
 
   Widget _logoContent() {
     return Image.asset(
-      'assets/images/voxna_logo.png',
+      'assets/images/voxna_logo_transparent.png',
       width: 200,
       fit: BoxFit.contain,
     );

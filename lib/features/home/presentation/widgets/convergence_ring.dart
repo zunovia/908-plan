@@ -36,8 +36,7 @@ class ConvergenceRing extends StatelessWidget {
             style: AppTypography.caption.copyWith(
               color: Theme.of(context)
                   .colorScheme
-                  .onSurface
-                  .withValues(alpha: 0.3),
+                  .onSurfaceVariant,
               letterSpacing: 2,
             ),
           ),
@@ -74,24 +73,22 @@ class _ConvergenceRingPainter extends CustomPainter {
     final metrics = [
       _RingSpec(
         value: data.energy,
-        color: isDark ? AppColors.darkAccentWarm : AppColors.lightAccentWarm,
+        color: AppColors.chartEnergy(isDark),
         label: 'E',
       ),
       _RingSpec(
         value: data.clarity,
-        color: isDark ? AppColors.darkAccentCool : AppColors.lightAccentCool,
+        color: AppColors.chartClarity(isDark),
         label: 'C',
       ),
       _RingSpec(
         value: data.expressionRange,
-        color: isDark ? AppColors.darkAccentCalm : AppColors.lightAccentCalm,
+        color: AppColors.chartExpression(isDark),
         label: 'X',
       ),
       _RingSpec(
         value: data.tempo,
-        color: isDark
-            ? const Color(0xFF9A7EC4)
-            : const Color(0xFF7A5EB8),
+        color: AppColors.chartTempo(isDark),
         label: 'T',
       ),
     ];
@@ -141,7 +138,7 @@ class _ConvergenceRingPainter extends CustomPainter {
     final centerGlow = 1.0 - avgVariability;
     if (centerGlow > 0.5) {
       final glowPaint = Paint()
-        ..color = (isDark ? AppColors.darkAccentWarm : AppColors.lightAccentWarm)
+        ..color = AppColors.chartEnergy(isDark)
             .withValues(alpha: (centerGlow - 0.5) * 0.6)
         ..style = PaintingStyle.fill;
       canvas.drawCircle(center, 10 * centerGlow, glowPaint);

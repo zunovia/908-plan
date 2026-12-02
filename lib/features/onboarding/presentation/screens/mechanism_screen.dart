@@ -25,7 +25,7 @@ class MechanismScreen extends StatelessWidget {
                 child: Text(
                   '2/5',
                   style: AppTypography.caption.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

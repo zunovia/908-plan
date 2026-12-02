@@ -89,8 +89,7 @@ class _BreathingDotState extends ConsumerState<BreathingDot>
               style: AppTypography.caption.copyWith(
                 color: Theme.of(context)
                     .colorScheme
-                    .onSurface
-                    .withValues(alpha: 0.3),
+                    .onSurfaceVariant,
               ),
             ),
           ],

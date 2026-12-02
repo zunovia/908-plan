@@ -98,7 +98,7 @@ class _ReleaseSettingsSectionState extends ConsumerState<ReleaseSettingsSection>
   ReleaseSettingsNotifier get _notifier => ref.read(releaseSettingsProvider.notifier);
 
   Color _sub(BuildContext context) =>
-      Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6);
+      Theme.of(context).colorScheme.onSurfaceVariant;
 
   @override
   Widget build(BuildContext context) {
@@ -617,7 +617,7 @@ class _ReleaseSettingsSectionState extends ConsumerState<ReleaseSettingsSection>
       child: Text(
         title,
         style: AppTypography.caption.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
     );

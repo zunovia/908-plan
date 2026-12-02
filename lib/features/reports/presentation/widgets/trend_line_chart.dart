@@ -35,8 +35,7 @@ class TrendLineChart extends StatelessWidget {
                       style: AppTypography.caption.copyWith(
                         color: Theme.of(context)
                             .colorScheme
-                            .onSurface
-                            .withValues(alpha: 0.4),
+                            .onSurfaceVariant,
                       ),
                     ),
                   )
@@ -79,7 +78,7 @@ class TrendLineChart extends StatelessWidget {
           label,
           style: AppTypography.caption.copyWith(
             color:
-                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ],

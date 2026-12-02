@@ -42,7 +42,7 @@ class _MicPermissionScreenState extends State<MicPermissionScreen> {
                 child: Text(
                   '3/5',
                   style: AppTypography.caption.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

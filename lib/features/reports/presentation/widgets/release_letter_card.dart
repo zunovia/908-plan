@@ -67,6 +67,7 @@ class ReleaseLetterCard extends ConsumerWidget {
     final stats = async.valueOrNull;
     final localeName = Localizations.localeOf(context).languageCode;
     final onSurface = Theme.of(context).colorScheme.onSurface;
+    final onSurfaceVariant = Theme.of(context).colorScheme.onSurfaceVariant;
     final count = stats?.thisWeekCount ?? 0;
 
     return Material(
@@ -86,7 +87,7 @@ class ReleaseLetterCard extends ConsumerWidget {
                       style: AppTypography.heading.copyWith(color: onSurface, fontSize: 16),
                     ),
                   ),
-                  Icon(Icons.chevron_right, size: 20, color: onSurface.withValues(alpha: 0.4)),
+                  Icon(Icons.chevron_right, size: 20, color: onSurfaceVariant),
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
@@ -102,7 +103,7 @@ class ReleaseLetterCard extends ConsumerWidget {
                     Flexible(
                       child: Text(
                         l10n.rel_vx_week_release_count_label,
-                        style: AppTypography.body.copyWith(color: onSurface.withValues(alpha: 0.6)),
+                        style: AppTypography.body.copyWith(color: onSurfaceVariant),
                       ),
                     ),
                     Text(

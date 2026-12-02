@@ -3,8 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/audio/sound_manager.dart';
-import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_typography.dart';
 import '../../../../core/providers/audio_providers.dart';
 import '../../../../core/providers/auth_provider.dart';
 import '../../../onboarding/providers/onboarding_provider.dart';
@@ -12,11 +10,11 @@ import '../widgets/intro_rive_animation.dart';
 
 /// Longest the splash waits for each startup step before moving on.
 ///
-/// On networks where IPv6 is black-holed, the font download and the auth call
-/// can hang for minutes; the splash must never hang on them. The sign-in is
-/// not awaited at all (it runs in the background, see [BackgroundSignIn]);
-/// [splashAuthWait] stays the limit for code that does wait for it.
-const Duration splashFontsWait = Duration(seconds: 3);
+/// On networks where IPv6 is black-holed, the auth call can hang for minutes;
+/// the splash must never hang on it. The sign-in is not awaited at all (it
+/// runs in the background, see [BackgroundSignIn]); [splashAuthWait] stays
+/// the limit for code that does wait for it. Fonts are the device's own
+/// (nothing is downloaded), so the splash does not wait for fonts.
 const Duration splashAuthWait = Duration(seconds: 8);
 const Duration splashStorageWait = Duration(seconds: 3);
 
@@ -66,23 +64,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   }
 
   Future<void> _initialize() async {
-    // Start font download in parallel with the onboarding check
-    // (wrapped right away so an early failure is never an unhandled error).
-    final fontsFuture =
-        waitAtMost(Future.sync(AppTypography.preload), splashFontsWait);
-
     // Storage read failure or timeout — treat as first launch.
     final isOnboardingDone = await waitAtMost(
           ref.read(onboardingCompleteProvider.future),
           splashStorageWait,
         ) ??
         false;
-    if (!mounted) return;
-
-    // Fonts are optional: if they are not ready in time, system fonts are used
-    // and google_fonts swaps them in once the download finishes.
-    await fontsFuture;
-
     if (!mounted) return;
     setState(() {
       _isFirstLaunch = !isOnboardingDone;
@@ -122,7 +109,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     if (!_initialized) {
-      return const ColoredBox(color: AppColors.darkSurfacePrimary);
+      // ネイティブの起動画面（白）と同じ色でつなぐ。
+      return const ColoredBox(color: Colors.white);
     }
 
     return Scaffold(

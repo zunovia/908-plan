@@ -3,7 +3,7 @@
 
   "nav_home": "Início",
   "nav_reports": "Relatórios",
-  "nav_history": "Histórico",
+  "nav_history": "Diário",
   "nav_settings": "Configurações",
 
   "common_cancel": "Cancelar",
@@ -32,6 +32,20 @@
   "onboarding_start_recording": "Iniciar gravação",
 
   "home_streak": "Sequência de {count} dias",
+  "home_greeting_morning": "Bom dia",
+  "home_greeting_afternoon": "Boa tarde",
+  "home_greeting_evening": "Boa noite",
+  "home_greeting_night": "Com calma esta noite",
+  "home_prompt_eyebrow": "Pergunta de hoje",
+  "home_record_label": "Gravar",
+  "home_score_title": "Pontuação ZERO",
+  "home_duration_label": "Duração da gravação",
+  "home_streak_short": "{count} dias seguidos",
+  "@home_streak_short": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "home_start_today": "Comece hoje",
   "home_daily_prompt_label": "Reflexão de hoje:",
   "home_daily_prompt_quote": "\"{prompt}\"",
@@ -108,7 +122,7 @@
 
   "quiet_word_text": "\"Liberando gentilmente\na voz de hoje.\"",
 
-  "history_title": "Histórico",
+  "history_title": "Diário",
   "history_legend": "● = gravado  ○ = nenhum",
   "history_empty": "Nenhuma gravação ainda.\nTente gravar sua primeira voz.",
   "calendar_prev_month": "Mês anterior",
