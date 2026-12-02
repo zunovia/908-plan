@@ -77,7 +77,7 @@ class ReplayLine extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ExcludeSemantics(child: Text('✦', style: RelStyles.body.copyWith(color: p.ice))),
+          ExcludeSemantics(child: Text('✦', style: RelStyles.body.copyWith(color: p.iceText))),
           const SizedBox(width: AppSpacing.sm),
           Expanded(child: Text(text, style: RelStyles.body.copyWith(color: p.text, height: 1.5))),
         ],

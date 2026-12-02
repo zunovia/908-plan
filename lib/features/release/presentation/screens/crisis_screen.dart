@@ -176,7 +176,7 @@ class _CrisisScreenState extends ConsumerState<CrisisScreen> {
                                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                                 child: Text(
                                   _fallbackUrl,
-                                  style: RelStyles.body.copyWith(color: p.ice, decoration: TextDecoration.underline),
+                                  style: RelStyles.body.copyWith(color: p.iceText, decoration: TextDecoration.underline),
                                 ),
                               ),
                             ),

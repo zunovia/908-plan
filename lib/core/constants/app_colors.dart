@@ -53,6 +53,9 @@ abstract final class AppColors {
   // ---- グラフ・リングの系列色（固定が要るもの）----
   static const lightChartEnergy = lightPrimary;
   static const lightChartClarity = Color(0xFF2A84B8);
+
+  /// 氷の青を「文字」に使うときの濃い版（白・背景・薄い青の面の上で 4.5:1 以上）。
+  static const lightChartClarityText = Color(0xFF1B6490);
   static const lightChartExpression = lightSuccess;
   static const lightChartTempo = Color(0xFFC0508A);
   static const darkChartEnergy = darkPrimary;

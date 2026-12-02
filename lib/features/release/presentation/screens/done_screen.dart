@@ -166,7 +166,7 @@ class _DoneScreenState extends ConsumerState<DoneScreen> {
                     Text(
                       _milestone ? l10n.rel_done_milestone(_monthCount) : l10n.rel_done_nth(_monthCount),
                       textAlign: TextAlign.center,
-                      style: RelStyles.body.copyWith(color: p.ice, fontSize: 16),
+                      style: RelStyles.body.copyWith(color: p.iceText, fontSize: 16),
                     ),
                   if (_quote != null) ...[
                     const SizedBox(height: AppSpacing.md),

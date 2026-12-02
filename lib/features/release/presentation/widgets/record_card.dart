@@ -99,7 +99,7 @@ class RelTagPill extends StatelessWidget {
         color: p.ice.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
       ),
-      child: Text(label, style: RelStyles.caption.copyWith(color: p.ice, fontSize: 11)),
+      child: Text(label, style: RelStyles.caption.copyWith(color: p.iceText, fontSize: 11)),
     );
   }
 }

@@ -115,7 +115,7 @@ class _MeltTextState extends State<MeltText> with TickerProviderStateMixin {
     }
     Widget w = Text(
       _chars[i],
-      style: style.copyWith(color: Color.lerp(p.text, p.ice, colorT)),
+      style: style.copyWith(color: Color.lerp(p.text, p.iceText, colorT)),
     );
     if (!_reduce && fade > 0) {
       final sigma = 3.0 * fade;

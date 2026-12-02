@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_app/core/constants/app_colors.dart';
 import 'package:zero_app/core/theme/app_theme.dart';
+import 'package:zero_app/features/release/presentation/widgets/rel_styles.dart';
 
 /// WCAG の相対輝度。
 double lum(Color c) {
@@ -74,6 +75,45 @@ void main() {
       ]) {
         expect(contrast(c, s.surfaceContainerLow), greaterThanOrEqualTo(largeTextMin));
       }
+    });
+
+    // 手放す画面の文字色（RelPalette.of を実際に呼ぶ）× 実際の背景（面・カード・薄色チップ/帯を合成した色）。
+    testWidgets('$name: RelPalette text colours >= $normalTextMin:1 on every real background', (tester) async {
+      late RelPalette p;
+      await tester.pumpWidget(MaterialApp(
+        theme: name == 'light' ? AppTheme.light : AppTheme.dark,
+        home: Builder(builder: (context) {
+          p = RelPalette.of(context);
+          return const SizedBox();
+        }),
+      ));
+      final backgrounds = <String, Color>{
+        'surface': p.surface,
+        'card': s.surfaceContainerLow,
+        'elevated': s.surfaceContainerHigh,
+        'tonal': s.surfaceContainerHighest,
+        for (final a in [0.06, 0.08, 0.10, 0.12, 0.16, 0.2]) ...{
+          'ice@$a on surface': Color.alphaBlend(p.ice.withValues(alpha: a), p.surface),
+          'ice@$a on card': Color.alphaBlend(p.ice.withValues(alpha: a), s.surfaceContainerLow),
+        },
+        'accent@0.12 on surface': Color.alphaBlend(p.accent.withValues(alpha: 0.12), p.surface),
+        'accent@0.12 on card': Color.alphaBlend(p.accent.withValues(alpha: 0.12), s.surfaceContainerLow),
+      };
+      final texts = <String, Color>{
+        'text': p.text,
+        'subText': p.subText,
+        'accent': p.accent,
+        'iceText': p.iceText,
+      };
+      for (final t in texts.entries) {
+        for (final b in backgrounds.entries) {
+          final r = contrast(t.value, b.value);
+          expect(r, greaterThanOrEqualTo(normalTextMin), reason: '${t.key} on ${b.key} = ${r.toStringAsFixed(2)}');
+        }
+      }
+      // 罫線・リング・点など文字でないもの（3:1）。
+      expect(contrast(p.muted, p.surface), greaterThanOrEqualTo(largeTextMin));
+      expect(contrast(p.ice, s.surfaceContainerLow), greaterThanOrEqualTo(largeTextMin));
     });
 
     testWidgets('$name: FilledButton label colour differs from background and is readable', (tester) async {

@@ -448,7 +448,7 @@ class _ReleaseSceneScreenState extends ConsumerState<ReleaseSceneScreen> {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     if (_reachedGoal && !quick)
-                      Text(l10n.rel_cleaning_goal_reached, textAlign: TextAlign.center, style: RelStyles.body.copyWith(color: p.ice)),
+                      Text(l10n.rel_cleaning_goal_reached, textAlign: TextAlign.center, style: RelStyles.body.copyWith(color: p.iceText)),
                     if (!quick) ...[
                       Text(l10n.rel_release_tap_next, textAlign: TextAlign.center, style: small),
                       if (_noteLine != null)

@@ -33,6 +33,7 @@ class RelPalette {
     required this.muted,
     required this.accent,
     required this.ice,
+    required this.iceText,
     required this.calm,
     required this.surface,
     required this.surfaceSecondary,
@@ -48,6 +49,7 @@ class RelPalette {
       muted: s.outline,
       accent: s.primary,
       ice: dark ? AppColors.darkChartClarity : AppColors.lightChartClarity,
+      iceText: dark ? AppColors.darkChartClarity : AppColors.lightChartClarityText,
       calm: s.tertiary,
       surface: s.surface,
       surfaceSecondary: s.surfaceContainerLow,
@@ -64,6 +66,9 @@ class RelPalette {
 
   /// 氷の青（涼しいアクセント）。溶ける演出・呼吸リング。
   final Color ice;
+
+  /// 氷の青の「文字用」。ice は図形・演出用で、文字には必ずこちらを使う（4.5:1）。
+  final Color iceText;
   final Color calm;
   final Color surface;
   final Color surfaceSecondary;
