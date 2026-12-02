@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../features/release/domain/content_models.dart';
@@ -37,7 +39,7 @@ class ReleaseNotificationPlan {
 
   final int id;
 
-  /// 'morning' / 'evening' / 'zero_day'.
+  /// 'morning' / 'evening' / 'zero_day' / 'bell'.
   final String reminderId;
   final tz.TZDateTime at;
   final String title;
@@ -88,6 +90,22 @@ class ReleaseNotificationScheduler {
   /// Title used when the user has not written their own sentence.
   static const String fallbackTitle = 'Voxna';
 
+  /// First id of the breath bell (ひと息のベル). 2200–2207: inside the release
+  /// range (2000–2999), clear of the check-ins (2001–2084) and the trigger
+  /// cues (2100+).
+  static const int bellBaseId = 2200;
+
+  /// Bells kept pending at once. A notification cannot run Dart code when it
+  /// fires, so instead of "fire, then schedule the next one" a chain of
+  /// [bellCount] random-interval bells is laid out and rebuilt at app start,
+  /// on resume and when the settings change.
+  static const int bellCount = 8;
+
+  static const String reminderBell = 'bell';
+
+  /// Route opened by a tapped bell.
+  static const String routeBreath = '/release/breath';
+
   static const String routeQuick = '/release/quick';
   static const String routeWrite = '/release/write';
 
@@ -105,6 +123,9 @@ class ReleaseNotificationScheduler {
         for (final base in _bases)
           for (var i = 0; i < occurrencesPerReminder; i++) idFor(base, i),
       ];
+
+  /// Every bell id (2200–2207).
+  static List<int> get bellIds => [for (var i = 0; i < bellCount; i++) bellBaseId + i];
 
   /// Route opened by a reminder: the morning card and the zero-day nudge go
   /// to the 15-second release, the evening check-in to the write screen.
@@ -191,8 +212,50 @@ class ReleaseNotificationScheduler {
     return out;
   }
 
+  /// Builds the bell chain. Pure apart from [random]. Empty unless the bell is
+  /// on and [bodies] has at least one text. Each bell is `nextBell` after the
+  /// previous one, so quiet hours and the pause are always respected; the same
+  /// text is not used twice in a row.
+  static List<ReleaseNotificationPlan> buildBellPlan({
+    required ReleaseSettings settings,
+    required int now,
+    required tz.Location zone,
+    required Random random,
+    required List<String> bodies,
+  }) {
+    if (!settings.bellEnabled || bodies.isEmpty) return const [];
+    final out = <ReleaseNotificationPlan>[];
+    var from = now;
+    var lastBody = -1;
+    for (var i = 0; i < bellCount; i++) {
+      final atMillis = ScheduleMath.nextBell(
+        now: from,
+        random: random,
+        minMinutes: settings.bellMinMinutes,
+        maxMinutes: settings.bellMaxMinutes,
+        quietStart: settings.quietStart,
+        quietEnd: settings.quietEnd,
+        pauseUntil: settings.pauseUntil,
+        zone: zone,
+      );
+      var bodyIndex = random.nextInt(bodies.length);
+      if (bodies.length > 1 && bodyIndex == lastBody) bodyIndex = (bodyIndex + 1) % bodies.length;
+      lastBody = bodyIndex;
+      out.add(ReleaseNotificationPlan(
+        id: bellBaseId + i,
+        reminderId: reminderBell,
+        at: tz.TZDateTime.fromMillisecondsSinceEpoch(zone, atMillis),
+        title: fallbackTitle,
+        body: bodies[bodyIndex],
+        payload: routeBreath,
+      ));
+      from = atMillis;
+    }
+    return out;
+  }
+
   /// Cancels every release notification and schedules the current plan.
-  /// Returns the scheduled plan.
+  /// Returns the scheduled plan (check-ins first, then the bell chain).
   Future<List<ReleaseNotificationPlan>> reschedule({
     required ReleaseSettings settings,
     required int now,
@@ -201,15 +264,26 @@ class ReleaseNotificationScheduler {
     required List<NotificationItem> items,
     required String channelName,
     required String channelDescription,
+    List<String> bellBodies = const [],
+    Random? random,
   }) async {
     await cancelAll();
-    final plan = buildPlan(
-      settings: settings,
-      now: now,
-      zone: zone,
-      todayCount: todayCount,
-      items: items,
-    );
+    final plan = [
+      ...buildPlan(
+        settings: settings,
+        now: now,
+        zone: zone,
+        todayCount: todayCount,
+        items: items,
+      ),
+      ...buildBellPlan(
+        settings: settings,
+        now: now,
+        zone: zone,
+        random: random ?? Random(),
+        bodies: bellBodies,
+      ),
+    ];
     for (final p in plan) {
       await _sink.scheduleRelease(
         id: p.id,
@@ -224,6 +298,6 @@ class ReleaseNotificationScheduler {
     return plan;
   }
 
-  /// Cancels every release notification (ids 2001–2084).
-  Future<void> cancelAll() => _sink.cancelIds(allIds);
+  /// Cancels every release notification (check-ins 2001–2084 and bells 2200–2207).
+  Future<void> cancelAll() => _sink.cancelIds([...allIds, ...bellIds]);
 }

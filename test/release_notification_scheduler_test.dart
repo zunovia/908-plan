@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -36,6 +38,103 @@ void main() {
         todayCount: todayCount,
         items: items,
       );
+
+  group('breath bell (ひと息のベル)', () {
+    const bodies = ['b0', 'b1', 'b2', 'b3'];
+    List<ReleaseNotificationPlan> bell(ReleaseSettings s, {int? nowMs, List<String> texts = bodies, int seed = 1}) =>
+        ReleaseNotificationScheduler.buildBellPlan(
+          settings: s,
+          now: nowMs ?? now,
+          zone: tokyo,
+          random: Random(seed),
+          bodies: texts,
+        );
+
+    test('OFF (the default) schedules nothing', () {
+      expect(bell(const ReleaseSettings()), isEmpty);
+    });
+
+    test('ON: a chain of bells with ids 2200.., breath route, apart by 90-240 minutes', () {
+      final p = bell(const ReleaseSettings(bellEnabled: true, quietStart: '00:00', quietEnd: '00:00'));
+      expect(p, hasLength(ReleaseNotificationScheduler.bellCount));
+      expect(p.map((e) => e.id), [for (var i = 0; i < 8; i++) 2200 + i]);
+      expect(p.every((e) => e.payload == '/release/breath'), isTrue);
+      expect(p.every((e) => e.reminderId == 'bell'), isTrue);
+      expect(bodies, containsAll(p.map((e) => e.body).toSet()));
+      var prev = tz.TZDateTime.fromMillisecondsSinceEpoch(tokyo, now);
+      for (final e in p) {
+        final gap = e.at.difference(prev).inMinutes;
+        expect(gap, inInclusiveRange(90, 240));
+        prev = e.at;
+      }
+      // The same text never twice in a row.
+      for (var i = 1; i < p.length; i++) {
+        expect(p[i].body, isNot(p[i - 1].body));
+      }
+    });
+
+    test('never rings inside quiet hours (22:00-07:00)', () {
+      for (var seed = 0; seed < 30; seed++) {
+        final p = bell(const ReleaseSettings(bellEnabled: true), seed: seed);
+        for (final e in p) {
+          final h = e.at.hour;
+          expect(h >= 7 && h < 22, isTrue, reason: 'bell at ${e.at}');
+        }
+      }
+    });
+
+    test('a pause pushes every bell after the pause', () {
+      final pauseUntil = at(2026, 11, 10, 9);
+      final p = bell(ReleaseSettings(bellEnabled: true, pauseUntil: pauseUntil));
+      expect(p.every((e) => e.at.millisecondsSinceEpoch >= pauseUntil), isTrue);
+    });
+
+    test('no texts: nothing is scheduled', () {
+      expect(bell(const ReleaseSettings(bellEnabled: true), texts: const []), isEmpty);
+    });
+
+    test('reschedule: bells go out with the check-ins; cancelAll covers 2200-2207; ids do not collide', () async {
+      final sink = FakeSink();
+      final plan = await ReleaseNotificationScheduler(sink).reschedule(
+        settings: const ReleaseSettings(bellEnabled: true, checkinMorningEnabled: true),
+        now: now,
+        zone: tokyo,
+        todayCount: 0,
+        items: items,
+        channelName: 'c',
+        channelDescription: 'd',
+        bellBodies: bodies,
+        random: Random(3),
+      );
+      expect(plan.map((e) => e.id).toSet(), hasLength(plan.length));
+      expect(sink.cancelled, containsAll(ReleaseNotificationScheduler.bellIds));
+      expect(sink.cancelled, containsAll(ReleaseNotificationScheduler.allIds));
+      expect(sink.scheduled.where((e) => (e['id']! as int) >= 2200), hasLength(8));
+      // Turning the bell off cancels and schedules no bell.
+      final off = FakeSink();
+      await ReleaseNotificationScheduler(off).reschedule(
+        settings: const ReleaseSettings(checkinMorningEnabled: true),
+        now: now,
+        zone: tokyo,
+        todayCount: 0,
+        items: items,
+        channelName: 'c',
+        channelDescription: 'd',
+        bellBodies: bodies,
+      );
+      expect(off.cancelled, containsAll(ReleaseNotificationScheduler.bellIds));
+      expect(off.scheduled.where((e) => (e['id']! as int) >= 2200), isEmpty);
+    });
+
+    test('settings: defaults, round trip and old data without bell keys', () {
+      const d = ReleaseSettings();
+      expect((d.bellEnabled, d.bellMinMinutes, d.bellMaxMinutes), (false, 90, 240));
+      final r = ReleaseSettings.fromMap(const ReleaseSettings(bellEnabled: true, bellMinMinutes: 60, bellMaxMinutes: 120).toMap());
+      expect((r.bellEnabled, r.bellMinMinutes, r.bellMaxMinutes), (true, 60, 120));
+      final old = ReleaseSettings.fromMap({'goalCount': 54});
+      expect((old.bellEnabled, old.bellMinMinutes, old.bellMaxMinutes), (false, 90, 240));
+    });
+  });
 
   group('ReleaseNotificationScheduler.buildPlan', () {
     test('nothing is scheduled while every reminder is off', () {
@@ -171,7 +270,7 @@ void main() {
         channelName: '手放す',
         channelDescription: 'desc',
       );
-      expect(sink.cancelled, ReleaseNotificationScheduler.allIds);
+      expect(sink.cancelled, [...ReleaseNotificationScheduler.allIds, ...ReleaseNotificationScheduler.bellIds]);
       expect(sink.scheduled, hasLength(56));
       expect(result, hasLength(56));
       expect(sink.scheduled.every((c) => c['channel'] == '手放す' && c['desc'] == 'desc'), isTrue);

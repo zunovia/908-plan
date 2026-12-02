@@ -34,6 +34,9 @@ class ReleaseSettings {
     this.checkinEveningTime = '21:00',
     this.zeroDayEnabled = false,
     this.zeroDayTime = '20:00',
+    this.bellEnabled = false,
+    this.bellMinMinutes = 90,
+    this.bellMaxMinutes = 240,
   });
 
   /// 読み上げ（既定オフ。手放しの画面の音のボタンで切り替える）。
@@ -90,6 +93,13 @@ class ReleaseSettings {
   final bool zeroDayEnabled;
   final String zeroDayTime;
 
+  /// ひと息のベル（不定期の穏やかな通知。既定オフ）。
+  final bool bellEnabled;
+
+  /// ベルの間隔の下限・上限（分）。
+  final int bellMinMinutes;
+  final int bellMaxMinutes;
+
   LoopSpeed get loopSpeedValue => LoopSpeed.fromSetting(loopSpeed);
   bool get disclaimerAccepted => disclaimerAcceptedAt != null;
 
@@ -122,6 +132,9 @@ class ReleaseSettings {
     String? checkinEveningTime,
     bool? zeroDayEnabled,
     String? zeroDayTime,
+    bool? bellEnabled,
+    int? bellMinMinutes,
+    int? bellMaxMinutes,
   }) {
     return ReleaseSettings(
       ttsEnabled: ttsEnabled ?? this.ttsEnabled,
@@ -154,6 +167,9 @@ class ReleaseSettings {
       checkinEveningTime: checkinEveningTime ?? this.checkinEveningTime,
       zeroDayEnabled: zeroDayEnabled ?? this.zeroDayEnabled,
       zeroDayTime: zeroDayTime ?? this.zeroDayTime,
+      bellEnabled: bellEnabled ?? this.bellEnabled,
+      bellMinMinutes: bellMinMinutes ?? this.bellMinMinutes,
+      bellMaxMinutes: bellMaxMinutes ?? this.bellMaxMinutes,
     );
   }
 
@@ -188,6 +204,9 @@ class ReleaseSettings {
         'checkinEveningTime': checkinEveningTime,
         'zeroDayEnabled': zeroDayEnabled,
         'zeroDayTime': zeroDayTime,
+        'bellEnabled': bellEnabled,
+        'bellMinMinutes': bellMinMinutes,
+        'bellMaxMinutes': bellMaxMinutes,
       };
 
   /// 保存値から復元。欠けた・型が違う値は既定値。
@@ -230,6 +249,9 @@ class ReleaseSettings {
       checkinEveningTime: s('checkinEveningTime', d.checkinEveningTime),
       zeroDayEnabled: b('zeroDayEnabled', d.zeroDayEnabled),
       zeroDayTime: s('zeroDayTime', d.zeroDayTime),
+      bellEnabled: b('bellEnabled', d.bellEnabled),
+      bellMinMinutes: i('bellMinMinutes', d.bellMinMinutes),
+      bellMaxMinutes: i('bellMaxMinutes', d.bellMaxMinutes),
     );
   }
 }

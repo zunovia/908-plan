@@ -144,6 +144,8 @@ class ReleaseSettingsNotifier extends Notifier<ReleaseSettings> {
       _apply((r) => r.setCheckinEvening(enabled: enabled, time: time));
   Future<void> setZeroDay({bool? enabled, String? time}) =>
       _apply((r) => r.setZeroDay(enabled: enabled, time: time));
+  Future<void> setBell({bool? enabled, int? minMinutes, int? maxMinutes}) =>
+      _apply((r) => r.setBell(enabled: enabled, minMinutes: minMinutes, maxMinutes: maxMinutes));
   Future<void> pushRecentCardId(String id) => _apply((r) => r.pushRecentCardId(id));
   Future<void> pushRecentReplayId(String id) => _apply((r) => r.pushRecentReplayId(id));
 

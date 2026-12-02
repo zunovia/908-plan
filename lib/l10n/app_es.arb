@@ -403,7 +403,6 @@
   "rel_emotion_calm": "Calma",
   "rel_chat_title": "Hablar",
   "rel_chat_route_offline": "Respuestas sin conexión",
-  "rel_chat_ai_disclosure_short": "Esta conversación usa IA o respuestas automáticas.",
   "rel_chat_input_placeholder": "Escribe lo que te ronda la cabeza",
   "rel_chat_send": "Enviar",
   "rel_chat_soft_crisis_banner": "Si ahora mismo lo estás pasando mal, aquí hay apoyo.",
@@ -529,5 +528,14 @@
   "rel_vx_write_crisis_not_saved": "Lo que acabas de escribir no se ha guardado.",
   "rel_vx_chat_error": "No se pudo mostrar la respuesta. Inténtalo de nuevo en un momento.",
   "rel_vx_records_deleted": "Se han borrado todos los registros.",
-  "rel_vx_cloud_delete_partial": "Se han eliminado los datos de este dispositivo. No se pudo eliminar la información de inicio de sesión, así que se cerró la sesión."
+  "rel_vx_cloud_delete_partial": "Se han eliminado los datos de este dispositivo. No se pudo eliminar la información de inicio de sesión, así que se cerró la sesión.",
+  "rel_vx_bell_0": "Respira un momento",
+  "rel_vx_bell_1": "Suelta los hombros y respira",
+  "rel_vx_bell_2": "Fíjate suavemente en tu respiración",
+  "rel_vx_bell_3": "Haz una pausa y suelta el aire despacio",
+  "rel_vx_bell_title": "Campana para respirar",
+  "rel_vx_bell_desc": "De vez en cuando, una notificación suave te invita a respirar. No suena en tus horas de silencio ni en las pausas.",
+  "rel_vx_bell_freq_often": "Más a menudo",
+  "rel_vx_bell_freq_normal": "Normal",
+  "rel_vx_bell_freq_rare": "Menos"
 }

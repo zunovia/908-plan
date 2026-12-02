@@ -246,6 +246,8 @@ class _ReleaseSettingsSectionState extends ConsumerState<ReleaseSettingsSection>
             onTime: (t) => _notifier.setZeroDay(time: t),
           ),
           const SizedBox(height: AppSpacing.sm),
+          _bellBlock(context, l10n, s),
+          const SizedBox(height: AppSpacing.sm),
           Text(l10n.rel_settings_quiet_hours_title, style: _bodyStyle(context)),
           Wrap(
             spacing: AppSpacing.sm,
@@ -286,6 +288,56 @@ class _ReleaseSettingsSectionState extends ConsumerState<ReleaseSettingsSection>
             ),
         ],
       ),
+    );
+  }
+
+  /// ひと息のベル（不定期の呼吸のお誘い）。間隔は 3 段階から選ぶ。
+  Widget _bellBlock(BuildContext context, AppLocalizations l10n, ReleaseSettings s) {
+    final presets = <(String, int, int)>[
+      (l10n.rel_vx_bell_freq_often, 60, 120),
+      (l10n.rel_vx_bell_freq_normal, 90, 240),
+      (l10n.rel_vx_bell_freq_rare, 180, 360),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _switchRowWithPermission(context, l10n.rel_vx_bell_title, s.bellEnabled, (v) => _notifier.setBell(enabled: v)),
+        _note(context, l10n.rel_vx_bell_desc),
+        if (s.bellEnabled) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Wrap(
+            spacing: AppSpacing.xs,
+            children: [
+              for (final (label, lo, hi) in presets)
+                ChoiceChip(
+                  label: Text(label),
+                  selected: s.bellMinMinutes == lo && s.bellMaxMinutes == hi,
+                  onSelected: (_) => _notifier.setBell(minMinutes: lo, maxMinutes: hi),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _switchRowWithPermission(
+    BuildContext context,
+    String label,
+    bool value,
+    Future<void> Function(bool) onChanged,
+  ) {
+    return Row(
+      children: [
+        Expanded(child: Text(label, style: _bodyStyle(context))),
+        Switch(
+          value: value,
+          onChanged: (v) async {
+            if (v) await _ensurePermission(context);
+            await onChanged(v);
+          },
+        ),
+      ],
     );
   }
 

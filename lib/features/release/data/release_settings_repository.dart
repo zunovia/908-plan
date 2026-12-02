@@ -86,6 +86,17 @@ class ReleaseSettingsRepository {
   Future<ReleaseSettings> setZeroDay({bool? enabled, String? time}) =>
       update((s) => s.copyWith(zeroDayEnabled: enabled, zeroDayTime: time));
 
+  /// ひと息のベル。間隔は 15〜1440 分に収め、下限 <= 上限にそろえる。
+  Future<ReleaseSettings> setBell({bool? enabled, int? minMinutes, int? maxMinutes}) => update((s) {
+        final lo = (minMinutes ?? s.bellMinMinutes).clamp(15, 1440);
+        final hi = (maxMinutes ?? s.bellMaxMinutes).clamp(15, 1440);
+        return s.copyWith(
+          bellEnabled: enabled,
+          bellMinMinutes: lo <= hi ? lo : hi,
+          bellMaxMinutes: lo <= hi ? hi : lo,
+        );
+      });
+
   /// 既定値に戻す（箱から設定を消す）。
   Future<void> reset() async {
     await _db.settings.delete(ReleaseDb.settingsKey);

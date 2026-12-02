@@ -73,6 +73,9 @@ class ReleaseNotificationSync {
       a.checkinEveningTime != b.checkinEveningTime ||
       a.zeroDayEnabled != b.zeroDayEnabled ||
       a.zeroDayTime != b.zeroDayTime ||
+      a.bellEnabled != b.bellEnabled ||
+      a.bellMinMinutes != b.bellMinMinutes ||
+      a.bellMaxMinutes != b.bellMaxMinutes ||
       a.quietStart != b.quietStart ||
       a.quietEnd != b.quietEnd ||
       a.pauseUntil != b.pauseUntil ||
@@ -126,6 +129,12 @@ class ReleaseNotificationSync {
         items: file?.items ?? const [],
         channelName: l10n.rel_vx_notif_channel_name,
         channelDescription: l10n.rel_vx_notif_channel_desc,
+        bellBodies: [
+          l10n.rel_vx_bell_0,
+          l10n.rel_vx_bell_1,
+          l10n.rel_vx_bell_2,
+          l10n.rel_vx_bell_3,
+        ],
       );
       runs++;
     } catch (_) {

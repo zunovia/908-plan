@@ -403,7 +403,6 @@
   "rel_emotion_calm": "Calm",
   "rel_chat_title": "Talk",
   "rel_chat_route_offline": "Offline replies",
-  "rel_chat_ai_disclosure_short": "This conversation uses AI or automated replies.",
   "rel_chat_input_placeholder": "Write what is on your mind",
   "rel_chat_send": "Send",
   "rel_chat_soft_crisis_banner": "If things feel hard right now, support is here.",
@@ -529,5 +528,14 @@
   "rel_vx_write_crisis_not_saved": "What you just wrote has not been saved.",
   "rel_vx_chat_error": "Something went wrong with the reply. Please try again in a moment.",
   "rel_vx_records_deleted": "All records have been deleted.",
-  "rel_vx_cloud_delete_partial": "The data on this device has been deleted. Your sign-in information could not be deleted, so you have been signed out."
+  "rel_vx_cloud_delete_partial": "The data on this device has been deleted. Your sign-in information could not be deleted, so you have been signed out.",
+  "rel_vx_bell_0": "Take a breath",
+  "rel_vx_bell_1": "Let your shoulders drop, and breathe",
+  "rel_vx_bell_2": "Notice your breath, just as it is",
+  "rel_vx_bell_3": "Pause for a moment and breathe out slowly",
+  "rel_vx_bell_title": "Breathing bell",
+  "rel_vx_bell_desc": "Now and then, a gentle notification invites you to breathe. It stays quiet during your quiet hours and pauses.",
+  "rel_vx_bell_freq_often": "Often",
+  "rel_vx_bell_freq_normal": "Normal",
+  "rel_vx_bell_freq_rare": "Fewer"
 }
