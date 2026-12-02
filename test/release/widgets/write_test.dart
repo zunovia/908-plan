@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_app/features/release/domain/release_tools.dart';
 import 'package:zero_app/features/release/presentation/release_ui.dart';
 import 'package:zero_app/features/release/presentation/screens/crisis_screen.dart';
+import 'package:zero_app/features/release/presentation/screens/release_intro_screen.dart';
 import 'package:zero_app/features/release/presentation/screens/release_scene_screen.dart';
 import 'package:zero_app/features/release/presentation/screens/write_screen.dart';
 import 'package:zero_app/features/release/providers/release_providers.dart';
@@ -24,6 +25,29 @@ void main() {
 
   ReleaseSceneArgs sceneArgs(WidgetTester tester) =>
       tester.widget<ReleaseSceneScreen>(find.byType(ReleaseSceneScreen)).args;
+
+  testWidgets('a memo draft (note query) fills the text field and enables the button', (tester) async {
+    final c = ReleaseHarness.container();
+    addTearDown(c.dispose);
+    await ReleaseHarness.pump(tester, c, initialLocation: ReleasePaths.writeWith(note: 'メモの本文'));
+    expect(find.byType(WriteScreen), findsOneWidget);
+    expect(find.text('メモの本文'), findsOneWidget);
+    expect(tester.widget<FilledButton>(letGoButton()).onPressed, isNotNull);
+  });
+
+  testWidgets('a memo draft survives the first-time intro gate', (tester) async {
+    await ReleaseHarness.saveSettings(accepted: false);
+    final c = ReleaseHarness.container();
+    addTearDown(c.dispose);
+    await ReleaseHarness.pump(tester, c, initialLocation: ReleasePaths.writeWith(note: '残る下書き'));
+    expect(find.byType(ReleaseIntroScreen), findsOneWidget);
+    final agree = find.text(l10n.rel_vx_intro_agree);
+    await tester.scrollUntilVisible(agree, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(agree);
+    await ReleaseHarness.settle(tester);
+    expect(find.byType(WriteScreen), findsOneWidget);
+    expect(find.text('残る下書き'), findsOneWidget);
+  });
 
   testWidgets('text + chips + scene go to the release scene with the right args', (tester) async {
     final c = ReleaseHarness.container();

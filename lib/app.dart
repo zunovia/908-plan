@@ -19,6 +19,7 @@ import 'features/home/presentation/screens/home_screen.dart';
 import 'features/recording/presentation/screens/recording_screen.dart';
 import 'features/reports/presentation/screens/reports_screen.dart';
 import 'features/history/presentation/screens/history_screen.dart';
+import 'features/notes/presentation/screens/memo_edit_screen.dart';
 import 'features/settings/presentation/screens/settings_screen.dart';
 import 'features/demo/presentation/screens/demo_screen.dart';
 import 'features/demo/presentation/screens/demo_report_screen.dart';
@@ -129,6 +130,20 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/history',
             pageBuilder: (_, state) => motionTabPage(state: state, child: const HistoryScreen()),
+            routes: [
+              // メモの編集（全画面）。'memo/new' を ':id' より先に置く。
+              GoRoute(
+                path: 'memo/new',
+                parentNavigatorKey: rootNavigatorKey,
+                pageBuilder: (_, state) => motionPage(state: state, child: const MemoEditScreen()),
+              ),
+              GoRoute(
+                path: 'memo/:id',
+                parentNavigatorKey: rootNavigatorKey,
+                pageBuilder: (_, state) =>
+                    motionPage(state: state, child: MemoEditScreen(memoId: state.pathParameters['id'])),
+              ),
+            ],
           ),
           // 手放す（タブ + 全画面ルート。初回説明に同意するまでは説明へ）
           releaseTabRoute(

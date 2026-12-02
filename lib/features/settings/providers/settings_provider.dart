@@ -12,6 +12,8 @@ import '../../../core/notifications/release_notification_sync.dart';
 import '../../../core/providers/notification_providers.dart';
 import '../../../core/providers/storage_providers.dart';
 import '../../onboarding/providers/onboarding_provider.dart';
+import '../../notes/data/notes_db.dart';
+import '../../notes/providers/notes_providers.dart';
 import '../../release/data/release_db.dart';
 import '../../release/providers/release_providers.dart';
 
@@ -232,6 +234,17 @@ class SettingsNotifier extends Notifier<SettingsState> {
     }
   }
 
+  /// Empties the memo and folder boxes (deleted from disk if they never opened).
+  Future<void> _clearNotesData() async {
+    try {
+      await ref.read(notesDbProvider).clearAll();
+    } catch (_) {
+      for (final name in const [NotesDb.memosBoxName, NotesDb.foldersBoxName]) {
+        await Hive.deleteBoxFromDisk(name);
+      }
+    }
+  }
+
   /// How long account deletion waits for Firebase to delete the user.
   static const Duration cloudDeleteTimeout = Duration(seconds: 10);
 
@@ -271,6 +284,8 @@ class SettingsNotifier extends Notifier<SettingsState> {
       await step(() => ref.read(voiceClipServiceProvider).deleteAll());
       // 手放す: records, chat turns, "later" queue and release settings.
       await step(_clearReleaseData);
+      // メモとフォルダ.
+      await step(_clearNotesData);
       // Every scheduled notification: daily / weekly and release (2001–2063).
       await step(() => ref.read(notificationServiceProvider).cancelAll());
       try {

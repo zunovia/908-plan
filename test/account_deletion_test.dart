@@ -24,6 +24,8 @@ import 'package:zero_app/core/providers/notification_providers.dart';
 import 'package:zero_app/core/providers/storage_providers.dart';
 import 'package:zero_app/core/storage/local_db.dart';
 import 'package:zero_app/core/storage/secure_storage.dart';
+import 'package:zero_app/features/notes/data/notes_db.dart';
+import 'package:zero_app/features/notes/providers/notes_providers.dart';
 import 'package:zero_app/features/release/data/release_db.dart';
 import 'package:zero_app/features/release/domain/models.dart';
 import 'package:zero_app/features/release/providers/release_providers.dart';
@@ -136,12 +138,14 @@ void main() {
   late Directory cache;
   final localDb = LocalDb();
   final releaseDb = ReleaseDb();
+  final notesDb = NotesDb();
 
   setUpAll(() async {
     tmp = await Directory.systemTemp.createTemp('account_deletion_test');
     Hive.init('${tmp.path}/hive');
     await localDb.init();
     await releaseDb.init();
+    await notesDb.init();
   });
 
   tearDownAll(() async {
@@ -160,6 +164,8 @@ void main() {
     await releaseDb.turns.put('t1', {'id': 't1'});
     await releaseDb.pending.put('p1', {'id': 'p1'});
     await releaseDb.settings.put(ReleaseDb.settingsKey, {'x': 1});
+    await notesDb.memos.put('m1', {'id': 'm1'});
+    await notesDb.folders.put('f1', {'id': 'f1'});
     docs = await Directory('${tmp.path}/docs').create(recursive: true);
     cache = await Directory('${tmp.path}/cache').create(recursive: true);
     clips = VoiceClipService(
@@ -191,6 +197,7 @@ void main() {
       soundManagerProvider.overrideWithValue(_Sound()),
       notificationServiceProvider.overrideWithValue(notifications),
       releaseDbProvider.overrideWithValue(releaseDb),
+      notesDbProvider.overrideWithValue(notesDb),
       contentAssetLoaderProvider.overrideWithValue(const FileContentLoader()),
       releaseContentLangProvider.overrideWithValue(AppLang.ja),
       releaseNotificationSinkProvider.overrideWithValue(sink),
@@ -230,6 +237,8 @@ void main() {
     expect(releaseDb.turns.isEmpty, isTrue);
     expect(releaseDb.pending.isEmpty, isTrue);
     expect(releaseDb.settings.isEmpty, isTrue);
+    expect(notesDb.memos.isEmpty, isTrue);
+    expect(notesDb.folders.isEmpty, isTrue);
     expect(t.notifications.cancelAllCalls, 1);
     expect(t.sink.cancelled, containsAll(ReleaseNotificationScheduler.allIds));
   }

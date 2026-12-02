@@ -17,7 +17,7 @@ import '../widgets/rel_styles.dart';
 /// Voxna 独自: 録音（[voiceRecordingId]）から入ったときは声の傾向を選択済みのチップとして出す。
 /// 安全: 本文（と自分で足したチップ）は SafetyGate を通す。危機なら保存せず相談窓口へ。
 class WriteScreen extends ConsumerStatefulWidget {
-  const WriteScreen({super.key, this.voiceRecordingId, this.sourceSessionId, this.pendingEventId, this.feeling});
+  const WriteScreen({super.key, this.voiceRecordingId, this.sourceSessionId, this.pendingEventId, this.feeling, this.initialNote});
 
   /// 録音（RecordingModel.id）から「この声を手放す」で入った場合。
   final String? voiceRecordingId;
@@ -30,6 +30,9 @@ class WriteScreen extends ConsumerStatefulWidget {
 
   /// 「いまの気持ちから」で選んだ言葉。記憶チップの選択済みとして入り、気持ちの種類は記録に残る。
   final ReleaseFeelingDraft? feeling;
+
+  /// メモから「手放す」で入ったときの本文の下書き（記録の「もう一度」の本文が無いときだけ使う）。
+  final String? initialNote;
 
   @override
   ConsumerState<WriteScreen> createState() => _WriteScreenState();
@@ -84,7 +87,9 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
       _sceneOptions = [..._sceneOptions, sourceScene];
     }
     _selectedScene = sourceScene;
-    _text.text = source?.note ?? '';
+    final draft = widget.initialNote ?? '';
+    _text.text = source?.note ??
+        (draft.runes.length > WriteResult.maxText ? String.fromCharCodes(draft.runes.take(WriteResult.maxText)) : draft);
     _keep = settings.keepNotes;
     _fromRecord = source != null;
     _eventAt = event?.occurredAt;

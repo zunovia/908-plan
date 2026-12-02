@@ -64,6 +64,7 @@ GoRoute releaseTabRoute({
           voiceRecordingId: _q(s, 'voice'),
           sourceSessionId: _q(s, 'source'),
           pendingEventId: _q(s, 'pending'),
+          initialNote: _q(s, 'note'),
           feeling: s.extra is ReleaseFeelingDraft ? s.extra! as ReleaseFeelingDraft : null,
         ),
       ),

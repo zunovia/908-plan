@@ -27,9 +27,11 @@ abstract final class ReleasePaths {
   static const String breath = '/release/breath';
   static const String feelings = '/release/feelings';
 
-  /// 書く画面。[voice] は録音 id、[source] は「もう一度手放す」の元の記録、[pending] は「あとで手放す」。
-  static String writeWith({String? voice, String? source, String? pending}) {
+  /// 書く画面。[voice] は録音 id、[source] は「もう一度手放す」の元の記録、[pending] は「あとで手放す」、
+  /// [note] は本文の下書き（メモから。初回説明の門を通っても失われないようクエリで渡す。300 文字まで）。
+  static String writeWith({String? voice, String? source, String? pending, String? note}) {
     final q = <String, String>{
+      if (note != null && note.isNotEmpty) 'note': note,
       if (voice != null) 'voice': voice,
       if (source != null) 'source': source,
       if (pending != null) 'pending': pending,

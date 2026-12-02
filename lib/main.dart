@@ -16,6 +16,8 @@ import 'core/providers/notification_providers.dart';
 import 'core/providers/storage_providers.dart';
 import 'core/storage/local_db.dart';
 import 'core/storage/secure_storage.dart';
+import 'features/notes/data/notes_db.dart';
+import 'features/notes/providers/notes_providers.dart';
 import 'features/release/data/release_db.dart';
 import 'features/release/providers/release_providers.dart';
 
@@ -38,6 +40,12 @@ Future<void> main() async {
   final releaseDb = ReleaseDb();
   try {
     await releaseDb.init();
+  } catch (_) {}
+
+  // Memos and folders (same rule: a failure never blocks app start).
+  final notesDb = NotesDb();
+  try {
+    await notesDb.init();
   } catch (_) {}
 
   // Read sound preference before any screen renders to prevent
@@ -65,6 +73,7 @@ Future<void> main() async {
       notificationServiceProvider.overrideWithValue(notificationService),
       voiceClipServiceProvider.overrideWithValue(voiceClipService),
       releaseDbProvider.overrideWithValue(releaseDb),
+      notesDbProvider.overrideWithValue(notesDb),
     ],
   );
 
