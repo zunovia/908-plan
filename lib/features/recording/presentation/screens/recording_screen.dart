@@ -18,13 +18,45 @@ import '../widgets/mini_insight_card.dart';
 import '../widgets/self_assessment_chips.dart';
 import '../widgets/quiet_word_text.dart';
 
-class RecordingScreen extends ConsumerWidget {
+class RecordingScreen extends ConsumerStatefulWidget {
   final int durationSeconds;
 
   const RecordingScreen({super.key, this.durationSeconds = 30});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RecordingScreen> createState() => _RecordingScreenState();
+}
+
+class _RecordingScreenState extends ConsumerState<RecordingScreen> {
+  late final RecordingPhaseNotifier _phaseNotifier;
+
+  @override
+  void initState() {
+    super.initState();
+    // Taken now: ref cannot be read once the widget is disposed.
+    _phaseNotifier = ref.read(recordingPhaseProvider.notifier);
+  }
+
+  /// The phase is reset only after this screen is gone. Resetting it while the
+  /// screen is still on its way out (the page stays built during the exit
+  /// transition) rebuilds it as the "recording" step, which would start a new
+  /// take behind the user's back.
+  @override
+  void dispose() {
+    final notifier = _phaseNotifier;
+    Future<void>.microtask(() {
+      try {
+        notifier.reset();
+      } catch (_) {
+        // The container is already gone (app shutdown / test teardown).
+      }
+    });
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final durationSeconds = widget.durationSeconds;
     final phase = ref.watch(recordingPhaseProvider);
 
     return PopScope(
@@ -41,60 +73,87 @@ class RecordingScreen extends ConsumerWidget {
           _cancelAndLeave(context, ref);
         } else {
           ref.read(soundManagerProvider).stopAll();
-          ref.read(recordingPhaseProvider.notifier).reset();
           _leave(context);
         }
       },
       child: Scaffold(
         body: SafeArea(
-          child: switch (phase) {
-          RecordingPhase.recording => _RecordingView(
-              durationSeconds: durationSeconds,
-              onCancel: () => _cancelAndLeave(context, ref),
-              onFinished: () async {
-                final sound = ref.read(soundManagerProvider);
-                await sound.stopAll();
-                sound.play(SoundId.bowlStrike);
-                HapticFeedback.mediumImpact();
-                ref.read(recordingPhaseProvider.notifier).nextPhase();
-              },
-            ),
-          RecordingPhase.breathing => BreathingDot(
-              onComplete: () {
-                ref.read(soundManagerProvider).stopAll();
-                ref.read(recordingPhaseProvider.notifier).nextPhase();
-              },
-            ),
-          RecordingPhase.miniInsight => MiniInsightCard(
-              onNext: () {
-                ref.read(recordingPhaseProvider.notifier).nextPhase();
-              },
-            ),
-          RecordingPhase.selfAssessment => SelfAssessmentChips(
-              onSelected: (assessment) async {
-                ref.read(soundManagerProvider).play(SoundId.drop);
-                HapticFeedback.selectionClick();
-                await ref
-                    .read(recordingProvider.notifier)
-                    .saveSelfAssessment(assessment.name);
-                ref.read(recordingPhaseProvider.notifier).nextPhase();
-              },
-              onSkip: () {
-                ref.read(recordingPhaseProvider.notifier).nextPhase();
-              },
-            ),
-          RecordingPhase.quietWord => QuietWordText(
-              onComplete: () {
-                ref.read(soundManagerProvider).stopAll();
-                ref.read(recordingPhaseProvider.notifier).reset();
-                ref.read(homeProvider.notifier).refreshData();
-                context.go('/home');
-              },
-            ),
-          },
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: switch (phase) {
+                  RecordingPhase.recording => _RecordingView(
+                      durationSeconds: durationSeconds,
+                      onCancel: () => _cancelAndLeave(context, ref),
+                      onFinished: () async {
+                        final sound = ref.read(soundManagerProvider);
+                        await sound.stopAll();
+                        sound.play(SoundId.bowlStrike);
+                        HapticFeedback.mediumImpact();
+                        ref.read(recordingPhaseProvider.notifier).nextPhase();
+                      },
+                    ),
+                  RecordingPhase.breathing => BreathingDot(
+                      onComplete: () {
+                        ref.read(soundManagerProvider).stopAll();
+                        ref.read(recordingPhaseProvider.notifier).nextPhase();
+                      },
+                    ),
+                  RecordingPhase.miniInsight => MiniInsightCard(
+                      onNext: () {
+                        ref.read(recordingPhaseProvider.notifier).nextPhase();
+                      },
+                    ),
+                  RecordingPhase.selfAssessment => SelfAssessmentChips(
+                      onSelected: (assessment) async {
+                        ref.read(soundManagerProvider).play(SoundId.drop);
+                        HapticFeedback.selectionClick();
+                        await ref
+                            .read(recordingProvider.notifier)
+                            .saveSelfAssessment(assessment.name);
+                        ref.read(recordingPhaseProvider.notifier).nextPhase();
+                      },
+                      // Skipping the question goes straight home (one tap).
+                      onSkip: () => _finishToHome(context, ref),
+                    ),
+                  RecordingPhase.quietWord => QuietWordText(
+                      onComplete: () => _finishToHome(context, ref),
+                    ),
+                },
+              ),
+              // After the take (already saved) the steps can be skipped in one
+              // tap. The self-assessment step has its own skip button.
+              if (phase == RecordingPhase.breathing ||
+                  phase == RecordingPhase.miniInsight ||
+                  phase == RecordingPhase.quietWord)
+                Positioned(
+                  top: AppSpacing.sm,
+                  right: AppSpacing.sm,
+                  child: TextButton(
+                    key: const ValueKey('recording-skip'),
+                    onPressed: () => _finishToHome(context, ref),
+                    child: Text(AppLocalizations.of(context).common_skip),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  bool _leaving = false;
+
+  /// Ends the after-take steps and goes home. The take is already saved
+  /// (the phases only start once saving has finished), so nothing is saved
+  /// here. A second call (double tap, or the step finishing at the same time)
+  /// does nothing. The phase is reset in [dispose].
+  void _finishToHome(BuildContext context, WidgetRef ref) {
+    if (_leaving) return;
+    _leaving = true;
+    ref.read(soundManagerProvider).stopAll();
+    ref.read(homeProvider.notifier).refreshData();
+    context.go('/home');
   }
 
   /// Discards the take in progress (no analysis, no record, no voice clip,
@@ -104,7 +163,6 @@ class RecordingScreen extends ConsumerWidget {
     // recorder, deleting the file) finishes in the background.
     ref.read(recordingProvider.notifier).cancelRecording();
     ref.read(soundManagerProvider).stopAll();
-    ref.read(recordingPhaseProvider.notifier).reset();
     _leave(context);
   }
 

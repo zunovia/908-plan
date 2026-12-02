@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../shared/widgets/zero_button.dart';
+import '../widgets/onboarding_skip_button.dart';
 import '../widgets/text_fade_in.dart';
 
 class MetaphorScreen extends StatelessWidget {
@@ -20,7 +21,7 @@ class MetaphorScreen extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: AppSpacing.md),
-              const SizedBox(height: AppSpacing.md),
+              const Align(alignment: Alignment.topLeft, child: OnboardingSkipButton()),
               const Spacer(),
               TextFadeIn(
                 text: l10n.onboarding_metaphor_text,

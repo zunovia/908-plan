@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../shared/widgets/zero_button.dart';
+import '../widgets/onboarding_skip_button.dart';
 import '../widgets/text_fade_in.dart';
 
 class MechanismScreen extends StatelessWidget {
@@ -20,14 +21,17 @@ class MechanismScreen extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: AppSpacing.md),
-              Align(
-                alignment: Alignment.topRight,
-                child: Text(
-                  '2/5',
-                  style: AppTypography.caption.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const OnboardingSkipButton(),
+                  Text(
+                    '2/5',
+                    style: AppTypography.caption.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
+                ],
               ),
               const Spacer(),
               Icon(
