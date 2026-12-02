@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -57,8 +58,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     refreshListenable: refresh,
     redirect: (context, state) {
-      final isOnboardingDone =
-          ref.read(onboardingCompleteProvider).valueOrNull ?? false;
+      final isOnboardingDone = ref.read(onboardingCompleteProvider).valueOrNull ?? false;
       final currentPath = state.uri.path;
 
       // Splash handles its own logic; the demo is open to everyone.
@@ -148,8 +148,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           // 手放す（タブ + 全画面ルート。初回説明に同意するまでは説明へ）
           releaseTabRoute(
             rootNavigatorKey: rootNavigatorKey,
-            isIntroAccepted: () =>
-                ref.read(releaseSettingsProvider).disclaimerAccepted,
+            isIntroAccepted: () => ref.read(releaseSettingsProvider).disclaimerAccepted,
           ),
           GoRoute(
             path: '/settings',
@@ -251,8 +250,27 @@ class _ZeroAppState extends ConsumerState<ZeroApp> {
         _ => ThemeMode.system,
       },
       routerConfig: router,
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: systemBarsStyleFor(Theme.of(context)),
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
+}
+
+/// 上の時計・電池と下の操作ボタンの色を、明るい／暗いテーマに合わせる。
+///
+/// AppBar の無い画面では誰も指定しないため、暗いテーマでも黒い文字のままに
+/// なり、背景に溶けて読めなかった（1.3.0 の実機で確認）。
+SystemUiOverlayStyle systemBarsStyleFor(ThemeData theme) {
+  final dark = theme.brightness == Brightness.dark;
+  final navColor = theme.navigationBarTheme.backgroundColor ?? theme.colorScheme.surface;
+  return (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+    statusBarColor: Colors.transparent,
+    systemNavigationBarColor: navColor,
+    systemNavigationBarDividerColor: navColor,
+    systemNavigationBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+  );
 }
 
 class MainShell extends StatelessWidget {

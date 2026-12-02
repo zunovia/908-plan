@@ -182,7 +182,8 @@ class _ReleaseHomeScreenState extends ConsumerState<ReleaseHomeScreen> {
                             icon: Icons.air,
                             color: AppColors.chartClarity(dark),
                             title: l10n.rel_breath_title,
-                            sub: '${l10n.rel_breath_duration_1min}・${l10n.rel_breath_duration_3min}・${l10n.rel_breath_duration_5min}',
+                            sub:
+                                '${l10n.rel_breath_duration_1min}・${l10n.rel_breath_duration_3min}・${l10n.rel_breath_duration_5min}',
                             onTap: () => context.push(ReleasePaths.breath),
                           ),
                         ),
@@ -364,39 +365,45 @@ class _EntryTile extends StatelessWidget {
       button: true,
       label: '$title. $sub',
       excludeSemantics: true,
-      child: Material(
-        color: scheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(20),
-        child: InkWell(
+      // 影は外側の箱に付ける。Ink に付けると Material の四角い範囲で切られ、
+      // 角に四角い影が残り、中央も影で灰色にくすむ。
+      child: DecoratedBox(
+        decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          onTap: onTap,
-          child: Ink(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: AppSpacing.cardShadows(scheme.brightness),
-              border: dark ? Border.all(color: scheme.outlineVariant.withValues(alpha: 0.5)) : null,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: dark ? 0.22 : 0.14),
-                    borderRadius: BorderRadius.circular(12),
+          boxShadow: AppSpacing.cardShadows(scheme.brightness),
+        ),
+        child: Material(
+          color: scheme.surfaceContainerLow,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: dark ? BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)) : BorderSide.none,
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: dark ? 0.22 : 0.14),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(icon, size: 22, color: color),
                   ),
-                  child: Icon(icon, size: 22, color: color),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  title,
-                  style: AppTypography.body.copyWith(color: scheme.onSurface, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 10 - 6),
-                Text(sub, style: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant, fontSize: 12)),
-              ],
+                  const SizedBox(height: 10),
+                  Text(
+                    title,
+                    style: AppTypography.body.copyWith(color: scheme.onSurface, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 10 - 6),
+                  Text(sub, style: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant, fontSize: 12)),
+                ],
+              ),
             ),
           ),
         ),
@@ -441,7 +448,8 @@ class _LaterCard extends ConsumerWidget {
           for (final e in pending.take(5))
             Container(
               padding: const EdgeInsets.symmetric(vertical: 2),
-              decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant))),
+              decoration:
+                  BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant))),
               child: Row(
                 children: [
                   Expanded(

@@ -45,7 +45,7 @@ void main() {
     expect(_read('store/metadata/pt-BR/full_description.txt'), contains('NOTAS E PASTAS'));
   });
 
-  test('the pubspec version is 1.3.0+16', () {
-    expect(RegExp(r'^version: 1\.3\.0\+16$', multiLine: true).hasMatch(_read('pubspec.yaml')), isTrue);
+  test('the pubspec version is 1.3.0+17', () {
+    expect(RegExp(r'^version: 1\.3\.0\+17$', multiLine: true).hasMatch(_read('pubspec.yaml')), isTrue);
   });
 }
