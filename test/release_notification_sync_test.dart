@@ -84,6 +84,26 @@ void main() {
     expect((first['body']! as String).isNotEmpty, isTrue);
   });
 
+  test('the bell: turning it on schedules the chain with ja texts; off cancels and schedules none', () async {
+    final t = setup();
+    final sync = t.c.read(releaseNotificationSyncProvider);
+    await t.c.read(releaseSettingsProvider.notifier).setBell(enabled: true);
+    await settle();
+    final bells = t.sink.scheduled.where((e) => (e['id']! as int) >= 2200).toList();
+    expect(bells, hasLength(ReleaseNotificationScheduler.bellCount));
+    expect(bells.every((e) => e['payload'] == '/release/breath'), isTrue);
+    const jaTexts = {'ひと息つきましょう', '肩の力を抜いて、ひと呼吸', 'いまの呼吸に、そっと気づいてみて', '少し手を止めて、ゆっくり息を吐いて'};
+    expect(bells.every((e) => jaTexts.contains(e['body'])), isTrue);
+
+    t.sink.scheduled.clear();
+    t.sink.cancelled.clear();
+    await t.c.read(releaseSettingsProvider.notifier).setBell(enabled: false);
+    await settle();
+    expect(sync.runs, greaterThanOrEqualTo(2));
+    expect(t.sink.cancelled, containsAll(ReleaseNotificationScheduler.bellIds));
+    expect(t.sink.scheduled.where((e) => (e['id']! as int) >= 2200), isEmpty);
+  });
+
   test('changing a release setting reschedules by itself', () async {
     final t = setup();
     final sync = t.c.read(releaseNotificationSyncProvider);
