@@ -293,16 +293,15 @@ class MainShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 「再起動して更新」の帯は、下のタブのある画面にだけ出す（書いている途中の
-    // 画面やダイアログの主ボタンに重ねないため）。
+    // 「再起動して更新」の帯は、下のタブのある画面にだけ、タブのすぐ上に出す。
+    // 画面の上に重ねず、画面のほうを帯の分だけ縮めるので、各タブの FAB や
+    // SnackBar（「元に戻す」など）を覆わない。
     return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(child: child),
-          const Positioned(left: 0, right: 0, bottom: 0, child: UpdateReadyBar()),
-        ],
+      body: child,
+      bottomNavigationBar: const Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [UpdateReadyBar(), ZeroBottomNav()],
       ),
-      bottomNavigationBar: const ZeroBottomNav(),
     );
   }
 }

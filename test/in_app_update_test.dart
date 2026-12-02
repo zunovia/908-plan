@@ -5,7 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:in_app_update/in_app_update.dart';
+import 'package:zero_app/app.dart';
+import 'package:zero_app/core/theme/app_theme.dart';
 import 'package:zero_app/core/update/in_app_update_controller.dart';
 import 'package:zero_app/core/update/update_policy.dart';
 import 'package:zero_app/core/update/update_ready_bar.dart';
@@ -276,6 +279,67 @@ void main() {
       await pump(tester, const Locale('es'), textScale: 2);
       expect(tester.takeException(), isNull);
       expect(find.text('Reiniciar para actualizar'), findsOneWidget);
+    });
+  });
+
+  group('MainShell と帯', () {
+    testWidgets('帯はタブのすぐ上に出て、画面の FAB と SnackBar を覆わない', (tester) async {
+      final g = FakeGateway(info(status: InstallStatus.downloaded));
+      final c = InAppUpdateController(gateway: g, store: MemoryStore(), enabled: true, clock: () => now);
+      final router = GoRouter(
+        initialLocation: '/history',
+        routes: [
+          ShellRoute(
+            builder: (_, __, child) => MainShell(child: child),
+            routes: [
+              for (final p in ['/home', '/reports', '/release', '/settings'])
+                GoRoute(path: p, builder: (_, __) => Text('page $p')),
+              GoRoute(
+                path: '/history',
+                builder: (_, __) => Scaffold(
+                  body: Builder(
+                    builder: (context) => TextButton(
+                      onPressed: () => ScaffoldMessenger.of(context)
+                          .showSnackBar(const SnackBar(content: Text('snack'), duration: Duration(seconds: 30))),
+                      child: const Text('show'),
+                    ),
+                  ),
+                  floatingActionButton: FloatingActionButton.extended(
+                    onPressed: () {},
+                    label: const Text('fab'),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+      await tester.pumpWidget(ProviderScope(
+        overrides: [inAppUpdateProvider.overrideWith((ref) => c)],
+        child: MaterialApp.router(
+          routerConfig: router,
+          theme: AppTheme.light,
+          locale: const Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ));
+      await tester.pumpAndSettle();
+      await c.start();
+      await tester.pumpAndSettle();
+      final bar = tester.getRect(find.byKey(const ValueKey('update-ready-bar')));
+      final nav = tester.getRect(find.byType(NavigationBar));
+      expect(bar.bottom, lessThanOrEqualTo(nav.top));
+      final fab = tester.getRect(find.byType(FloatingActionButton));
+      expect(fab.overlaps(bar), isFalse);
+      await tester.tap(find.text('show'));
+      await tester.pumpAndSettle();
+      final snack = tester.getRect(find.byType(SnackBar));
+      expect(snack.overlaps(bar), isFalse);
+      // 帯の「あとで」で、画面が元の高さに戻る。
+      await tester.tap(find.text('あとで'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('update-ready-bar')), findsNothing);
     });
   });
 }
