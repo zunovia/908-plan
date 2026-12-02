@@ -27,7 +27,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 <p><strong>アプリ名:</strong> Voxna<br>
 <strong>運営者:</strong> 一般社団法人サーコミュニケーション<br>
 <strong>所在地:</strong> 名古屋市東区代官町39-18 5階<br>
-<strong>最終更新日:</strong> 2026年11月3日</p>
+<strong>最終更新日:</strong> 2026年12月2日</p>
 
 <div class="section">
 <h2>1. 収集する情報</h2>
@@ -39,6 +39,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 <li><strong>「手放す」の記録:</strong> 手放した日時と回数、選んだ記憶のチップ、任意で書いたメモ（「残さない」を選ぶと本文は保存しません）。端末内にのみ保存され、外部へ送信しません。</li>
 <li><strong>対話の履歴:</strong> 「手放す」の対話で入力した文と、表示された応答。端末内にのみ保存され、外部へ送信しません。</li>
 <li><strong>「手放す」の設定:</strong> 手放す言葉・目標回数・チェックインの時刻・静音時間など。端末内にのみ保存されます。</li>
+<li><strong>メモ:</strong> 「記録」タブの「メモ」に書いたタイトル・本文と、フォルダの名前。端末内にのみ保存され、外部へ送信しません。</li>
 </ul>
 <p>「手放す」の対話は、端末の中で決まったルールにもとづいて定型の応答を返すだけです。AI（生成AI・外部のAIサービス）は使わず、入力した内容をどこにも送信しません。読み上げは、端末にインストールされている読み上げ（音声合成）エンジンを使います。Voxna が読み上げる文字を外部のサーバーへ送ることはありません（エンジン自体の動作は端末の設定に従います）。チェックインなどの通知も端末内で予約されます。</p>
 </div>
@@ -54,7 +55,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 <li>音声ファイル: 端末内ローカルストレージ</li>
 <li>分析結果・履歴: 端末内Hiveデータベース</li>
 <li>設定値: 端末内Secure Storage</li>
-<li>「手放す」の記録・対話の履歴・「手放す」の設定: 端末内Hiveデータベース</li>
+<li>「手放す」の記録・対話の履歴・「手放す」の設定・メモとフォルダ: 端末内Hiveデータベース</li>
 </ul>
 <p>すべてのデータは端末内に保存され、外部サーバーへの転送は行いません。</p>
 </div>
@@ -66,7 +67,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 
 <div class="section">
 <h2>5. データの削除</h2>
-<p>アプリ内の設定画面の「アカウント削除」から、すべてのデータ（録音・履歴・設定、および「手放す」の記録・対話の履歴・「手放す」の設定と予約済みの通知）を削除できます。アプリをアンインストールすると、端末内のすべてのデータが自動的に削除されます。通信できない状態で削除した場合、Firebase のサーバーには匿名のユーザーIDだけが残ることがあります（ほかの情報は含まれません）。</p>
+<p>アプリ内の設定画面の「アカウント削除」から、すべてのデータ（録音・履歴・設定、および「手放す」の記録・対話の履歴・「手放す」の設定・メモとフォルダと予約済みの通知）を削除できます。アプリをアンインストールすると、端末内のすべてのデータが自動的に削除されます。通信できない状態で削除した場合、Firebase のサーバーには匿名のユーザーIDだけが残ることがあります（ほかの情報は含まれません）。</p>
 </div>
 
 <div class="section">
@@ -85,7 +86,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 <p><strong>App:</strong> Voxna<br>
 <strong>Operator:</strong> Sur Communication Association<br>
 <strong>Address:</strong> 5F, 39-18 Daikancho, Higashi-ku, Nagoya, Aichi, Japan<br>
-<strong>Last updated:</strong> November 3, 2026</p>
+<strong>Last updated:</strong> December 2, 2026</p>
 
 <div class="section">
 <h2>1. Information We Collect</h2>
@@ -97,6 +98,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 <li><strong>&ldquo;Let go&rdquo; records:</strong> When and how many times you let go, the memory chips you chose and an optional note (choose &ldquo;don&rsquo;t keep&rdquo; and the note is not saved). Stored only on your device and never transmitted.</li>
 <li><strong>Chat history:</strong> What you typed in the Let go chat and the replies shown. Stored only on your device and never transmitted.</li>
 <li><strong>&ldquo;Let go&rdquo; settings:</strong> Release words, goal count, check-in times, quiet hours and similar preferences. Stored only on your device.</li>
+<li><strong>Notes:</strong> The titles and text you write in Notes on the Records tab, and folder names. Stored only on your device and never transmitted.</li>
 </ul>
 <p>The Let go chat only returns fixed replies chosen by rules on your device. It does not use AI (no generative AI or external AI service) and nothing you type is sent anywhere. Read-aloud uses the text-to-speech engine installed on your device; Voxna does not send the text it reads aloud to any server (the engine itself follows your device settings). Check-in notifications are also scheduled on the device.</p>
 </div>
@@ -112,7 +114,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 <li>Audio files: Device local storage</li>
 <li>Analysis results and history: On-device Hive database</li>
 <li>Settings: On-device Secure Storage</li>
-<li>&ldquo;Let go&rdquo; records, chat history and settings: On-device Hive database</li>
+<li>&ldquo;Let go&rdquo; records, chat history, settings, and notes with folders: On-device Hive database</li>
 </ul>
 <p>All data is stored on your device and is not transferred to external servers.</p>
 </div>
@@ -124,7 +126,7 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-s
 
 <div class="section">
 <h2>5. Data Deletion</h2>
-<p>You can delete all data (recordings, history, settings, plus &ldquo;Let go&rdquo; records, chat history, settings and scheduled notifications) with &ldquo;Delete account&rdquo; on the app's settings screen. Uninstalling the app will automatically remove all on-device data. If you delete while offline, only the anonymous Firebase user ID may remain on the server (it holds no other information).</p>
+<p>You can delete all data (recordings, history, settings, plus &ldquo;Let go&rdquo; records, chat history, settings, notes and folders, and scheduled notifications) with &ldquo;Delete account&rdquo; on the app's settings screen. Uninstalling the app will automatically remove all on-device data. If you delete while offline, only the anonymous Firebase user ID may remain on the server (it holds no other information).</p>
 </div>
 
 <div class="section">
