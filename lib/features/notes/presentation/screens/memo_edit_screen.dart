@@ -43,6 +43,9 @@ class _MemoEditScreenState extends ConsumerState<MemoEditScreen> {
   bool _pressing = false;
   bool _leaving = false;
 
+  /// 「メモが見つからない」ときに閉じる処理を予約済みか（build が重なっても 1 回だけ閉じる）。
+  bool _closeScheduled = false;
+
   @override
   void initState() {
     super.initState();
@@ -177,13 +180,13 @@ class _MemoEditScreenState extends ConsumerState<MemoEditScreen> {
     switch (action) {
       case MemoAction.rename:
         final t = await promptMemoTitle(context, initial: _title.text, bodyIsBlank: _body.text.trim().isEmpty);
-        if (t != null) {
+        if (t != null && mounted) {
           setState(() => _title.text = t);
           _markDirty();
         }
       case MemoAction.move:
         final choice = await pickFolder(context, ref, current: _folderId);
-        if (choice != null) {
+        if (choice != null && mounted) {
           setState(() => _folderId = choice.folderId);
           _markDirty();
         }
@@ -191,7 +194,7 @@ class _MemoEditScreenState extends ConsumerState<MemoEditScreen> {
         // 手放すの初回説明が未同意なら、既存の流れで説明へ回り、同意後にこの下書きの書く画面へ戻る。
         router.push(ReleasePaths.writeWith(note: releaseDraftFor(title: _title.text, body: _body.text)));
       case MemoAction.delete:
-        if (!await confirmDeleteMemo(context)) return;
+        if (!await confirmDeleteMemo(context) || !mounted) return;
         try {
           // 進行中の保存が終わってから消す（消した後に保存が追いついて復活しないように）。
           try {
@@ -243,9 +246,12 @@ class _MemoEditScreenState extends ConsumerState<MemoEditScreen> {
     }
     if (_loaded && _missing) {
       // 開こうとしたメモが消えている（取り消し後など）。何も出さずに閉じる。
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && GoRouter.of(context).canPop()) GoRouter.of(context).pop();
-      });
+      if (!_closeScheduled) {
+        _closeScheduled = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && GoRouter.of(context).canPop()) GoRouter.of(context).pop();
+        });
+      }
       return const Scaffold();
     }
     return PopScope(

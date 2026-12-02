@@ -211,4 +211,12 @@ void main() {
     await tester.pump();
     expect(find.text('LIST'), findsOneWidget);
   });
+
+  testWidgets('メモが見つからないときは、何も出さずに 1 回だけ閉じて一覧へ戻る', (tester) async {
+    await pump(tester, memoId: 'no-such-memo');
+    await settle(tester);
+    expect(find.text('LIST'), findsOneWidget);
+    expect(find.byType(MemoEditScreen), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

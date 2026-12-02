@@ -111,6 +111,8 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
                         await ref
                             .read(recordingProvider.notifier)
                             .saveSelfAssessment(assessment.name);
+                        // 保存の間に画面が閉じられていたら、ref は使わない。
+                        if (!context.mounted) return;
                         ref.read(recordingPhaseProvider.notifier).nextPhase();
                       },
                       // Skipping the question goes straight home (one tap).
