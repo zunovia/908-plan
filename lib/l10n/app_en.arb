@@ -251,10 +251,10 @@
   "prompt_19": "How do you want to feel at the end of today?",
 
   "privacy_title": "Privacy Policy",
-  "privacy_body": "Voxna Privacy Policy\n\nOperator: Sur Communication (general incorporated association)\nLast updated: November 3, 2026\n\n1. Information we handle\n- Voice data: your recordings. They are analyzed on the device and never sent to any server.\n- Anonymous sign-in: only the user ID created by Firebase Anonymous Authentication. We do not collect your name or email address.\n- App settings: theme, language, notification times and similar values, stored on the device.\n- Let go records: when and how many times you let go, the chips you chose, and an optional note (choose not to keep it and the text is not saved).\n- Chat history: what you typed in the Let go chat and the replies shown.\n- Let go settings: your words, goal count, check-in times and similar values.\n\n2. Let go chat and read-aloud\nThe chat only returns fixed replies chosen by rules on your device. It uses no AI and sends what you type nowhere. Read-aloud uses your device's speech engine. Notifications are also scheduled on the device.\n\n3. Where data is stored\nAll data stays on your device and is never transferred to an external server.\n\n4. Sharing with third parties\nWe never provide or sell your personal information or voice data to third parties.\n\n5. Deletion\nDelete account in Settings removes everything: recordings, history, settings, and your Let go records, chat history, Let go settings and scheduled notifications. Uninstalling the app also removes the data on the device. If you delete while offline, only the anonymous user ID may remain on the server (it holds no other information).\n\n6. Contact\nSur Communication\nEmail: info@surc.online",
+  "privacy_body": "Voxna Privacy Policy\n\nOperator: Sur Communication (general incorporated association)\nLast updated: November 3, 2026\n\n1. Information we handle\n- Voice data: your recordings. They are analyzed on the device and never sent to any server.\n- Anonymous sign-in: only the user ID created by Firebase Anonymous Authentication. We do not collect your name or email address.\n- App settings: theme, language, notification times and similar values, stored on the device.\n- Let go records: when and how many times you let go, the chips you chose, and an optional note (choose not to keep it and the text is not saved).\n- \"Talk it through\" history: what you typed in \"Talk it through\" under Let go, and the replies shown.\n- Let go settings: your words, goal count, check-in times and similar values.\n\n2. \"Talk it through\" and read-aloud\n\"Talk it through\" only returns fixed replies chosen by rules on your device. It uses no AI and sends what you type nowhere. Read-aloud uses your device's speech engine. Notifications are also scheduled on the device.\n\n3. Where data is stored\nAll data stays on your device and is never transferred to an external server.\n\n4. Sharing with third parties\nWe never provide or sell your personal information or voice data to third parties.\n\n5. Deletion\nDelete account in Settings removes everything: recordings, history, settings, and your Let go records, \"Talk it through\" history, Let go settings and scheduled notifications. Uninstalling the app also removes the data on the device. If you delete while offline, only the anonymous user ID may remain on the server (it holds no other information).\n\n6. Contact\nSur Communication\nEmail: info@surc.online",
 
   "terms_title": "Terms of Service",
-  "terms_body": "Voxna Terms of Service\n\nLast updated: January 1, 2025\n\n1. Service Overview\nVoxna is an application designed to deepen self-understanding through daily voice recording.\n\n2. Terms of Use\n- This app is intended for personal use\n- Copyright of recorded audio belongs to the user\n- Unauthorized use or modification of the app is prohibited\n\n3. Disclaimer\n- This app is not intended for medical diagnosis\n- Voice analysis results are for reference only\n- The developer is not liable for data loss\n\n4. Service Changes\nThe developer may change or terminate the service without prior notice.\n\n5. Governing Law\nThese terms are governed by the laws of Japan.",
+  "terms_body": "Voxna Terms of Service\n\nLast updated: December 2, 2026\n\n1. Service Overview\nVoxna is an application designed to deepen self-understanding through daily voice recording.\n\n2. Terms of Use\n- This app is intended for personal use\n- Copyright of recorded audio belongs to the user\n- Unauthorized use or modification of the app is prohibited\n\n3. Disclaimer\n- This app is not intended for medical diagnosis\n- Voice analysis results are for reference only\n- The developer is not liable for data loss\n\n4. Service Changes\nThe developer may change or terminate the service without prior notice.\n\n5. Let go and Notes\n- Records from the Let go feature are stored on your device and are not sent anywhere\n- Records from the Notes feature are stored on your device and are not sent anywhere\n\n6. Governing Law\nThese terms are governed by the laws of Japan.",
 
   "notification_reminder_title": "Voxna",
   "notification_reminder_body": "Thirty seconds for your voice today.",
@@ -273,7 +273,7 @@
 
   "rel_nav_tab_home": "Let go",
   "rel_nav_tab_review": "Look back",
-  "rel_nav_tab_chat": "Talk",
+  "rel_nav_tab_chat": "Talk it through",
   "rel_nav_tab_settings": "Settings",
   "rel_onboarding_p1_headline": "Let go, and make room for luck",
   "rel_onboarding_p1_line1": "The reactions that rise up are a replay of stored memories.",
@@ -400,7 +400,7 @@
   "rel_emotion_envy": "Envy",
   "rel_emotion_confusion": "Confusion",
   "rel_emotion_calm": "Calm",
-  "rel_chat_title": "Talk",
+  "rel_chat_title": "Talk it through",
   "rel_chat_route_offline": "Offline replies",
   "rel_chat_input_placeholder": "Write what is on your mind",
   "rel_chat_send": "Send",
