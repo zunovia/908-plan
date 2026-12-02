@@ -27,13 +27,25 @@ class _RecordingSound implements SoundManager {
   bool enabled = true;
 
   @override
-  Future<void> play(SoundId sound, {bool loop = false}) async => log.add('play ${sound.name} loop=$loop');
+  final ValueNotifier<Set<SoundId>> looping = ValueNotifier<Set<SoundId>>(const {});
 
   @override
-  Future<void> stop(SoundId sound) async => log.add('stop ${sound.name}');
+  Future<void> play(SoundId sound, {bool loop = false}) async {
+    log.add('play ${sound.name} loop=$loop');
+    if (loop) looping.value = {...looping.value, sound};
+  }
 
   @override
-  Future<void> stopAll() async {}
+  Future<void> stop(SoundId sound) async {
+    log.add('stop ${sound.name}');
+    looping.value = {...looping.value}..remove(sound);
+  }
+
+  @override
+  Future<void> stopAll() async {
+    log.add('stopAll');
+    looping.value = const {};
+  }
 
   @override
   Future<void> dispose() async {}
@@ -144,6 +156,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(sound.log.last, 'stop ambientLoop');
     expect(c.read(soundManagerProvider), same(sound));
+  });
+
+  testWidgets('a screen pushed over the reports stops the ambient sound and the button reads OFF', (tester) async {
+    final (_, sound) = await pump(tester, week: _withData);
+    await tester.tap(find.text(l10n.report_ambient_sound));
+    await tester.pump();
+    expect(sound.looping.value, contains(SoundId.ambientLoop));
+    final router = GoRouter.of(tester.element(find.byType(ReportsScreen)));
+    router.push('/recording');
+    await tester.pumpAndSettle();
+    expect(sound.log.last, 'stop ambientLoop');
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(sound.looping.value, isEmpty);
+    // 戻ってきても鳴らない。もう一度押すと鳴る。
+    final before = sound.log.length;
+    await tester.tap(find.text(l10n.report_ambient_sound));
+    await tester.pump();
+    expect(sound.log.length, before + 1);
+    expect(sound.log.last, 'play ambientLoop loop=true');
+  });
+
+  testWidgets('going to the background stops the ambient sound', (tester) async {
+    final (_, sound) = await pump(tester, week: _withData);
+    await tester.tap(find.text(l10n.report_ambient_sound));
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    expect(sound.log.last, 'stop ambientLoop');
+    expect(sound.looping.value, isEmpty);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(sound.looping.value, isEmpty);
+  });
+
+  testWidgets('stopAll from elsewhere turns the button back OFF (one press plays again)', (tester) async {
+    final (_, sound) = await pump(tester, week: _withData);
+    await tester.tap(find.text(l10n.report_ambient_sound));
+    await tester.pump();
+    await sound.stopAll();
+    await tester.pump();
+    final plays = sound.log.where((e) => e.startsWith('play')).length;
+    await tester.tap(find.text(l10n.report_ambient_sound));
+    await tester.pump();
+    // 表示が OFF なので 1 回の押下で再び鳴る（止める側には回らない）。
+    expect(sound.log.where((e) => e.startsWith('play')).length, plays + 1);
   });
 
   testWidgets('week / month toggle switches in place and keeps the choice', (tester) async {

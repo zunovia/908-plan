@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/audio/sound_manager.dart';
 import '../../../../core/constants/app_spacing.dart';
@@ -28,13 +30,18 @@ class ReportsScreen extends ConsumerStatefulWidget {
   ConsumerState<ReportsScreen> createState() => _ReportsScreenState();
 }
 
-class _ReportsScreenState extends ConsumerState<ReportsScreen> {
+class _ReportsScreenState extends ConsumerState<ReportsScreen> with WidgetsBindingObserver {
   late final SoundManager _sound = ref.read(soundManagerProvider);
-  bool _ambientOn = false;
+  GoRouter? _router;
+
+  /// 表示は実際の再生状態から取る（別の経路で止まっても ON のまま残らない）。
+  bool get _ambientOn => _sound.looping.value.contains(SoundId.ambientLoop);
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _sound.looping.addListener(_onLoopingChanged);
     final initial = widget.initialPeriod;
     if (initial != null) {
       Future.microtask(() {
@@ -44,20 +51,67 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   }
 
   @override
-  void deactivate() {
-    if (_ambientOn) {
-      _ambientOn = false;
-      _sound.stop(SoundId.ambientLoop);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final router = GoRouter.maybeOf(context);
+    if (!identical(router, _router)) {
+      _router?.routerDelegate.removeListener(_onRouteChanged);
+      _router = router;
+      _router?.routerDelegate.addListener(_onRouteChanged);
     }
+  }
+
+  void _onLoopingChanged() {
+    if (!mounted) return;
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    } else {
+      setState(() {});
+    }
+  }
+
+  /// 上に別の画面が重なった（場所が /reports 以外になった）ら止める。
+  void _onRouteChanged() {
+    final router = _router;
+    if (router == null || !_ambientOn) return;
+    final path = router.routeInformationProvider.value.uri.path;
+    if (path != '/reports' && !path.startsWith('/reports/')) _stopAmbient();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      _stopAmbient();
+    }
+  }
+
+  void _stopAmbient() {
+    if (_ambientOn) _sound.stop(SoundId.ambientLoop);
+  }
+
+  @override
+  void deactivate() {
+    _stopAmbient();
     super.deactivate();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _router?.routerDelegate.removeListener(_onRouteChanged);
+    _sound.looping.removeListener(_onLoopingChanged);
+    super.dispose();
+  }
+
   void _toggleAmbient() {
-    setState(() => _ambientOn = !_ambientOn);
     if (_ambientOn) {
-      _sound.play(SoundId.ambientLoop, loop: true);
-    } else {
       _sound.stop(SoundId.ambientLoop);
+    } else {
+      _sound.play(SoundId.ambientLoop, loop: true);
     }
   }
 
