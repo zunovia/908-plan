@@ -1,0 +1,9 @@
+Novo visual: cores azul-violeta, texto mais legível.
+
+- Notas e pastas em Registros. Organize ou envie uma nota para Soltar. Fica só no seu aparelho
+- Comece pelo que você sente: escolha um sentimento para escrever ou conversar
+- Sino para respirar (opcional, desativado por padrão)
+- Semana/mês nos relatórios
+- O som ambiente só toca quando você toca
+- Pule a etapa após gravar e a introdução
+- Corrigido: a gravação podia começar sem querer ao sair da tela de gravação

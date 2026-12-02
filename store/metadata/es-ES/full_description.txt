@@ -23,13 +23,18 @@ CARACTERÍSTICAS
 - Informes semanales y mensuales para revisar tus cambios
 - Observaciones a partir de los patrones de tu voz, calculadas en tu dispositivo
 
-SOLTAR (NUEVO)
+SOLTAR
 - Una práctica breve: escribe lo que te pesa, repite unas palabras fijas y suéltalo con calma
 - Un "soltar" rápido de 15 segundos, una carta del día y una guía de respiración
 - "Soltar esta voz" justo después de grabar
 - Avisos de mañana y de noche, con horas de silencio y pausa de una semana
-- El chat solo da respuestas fijas dentro del dispositivo. No usa IA y nada de lo que escribes se envía
+- Empieza desde cómo te sientes y luego escribe o habla. El chat solo da respuestas fijas dentro del dispositivo. No usa IA y nada de lo que escribes se envía
 - Revisa cuántas veces soltaste en el calendario y en el informe semanal
 - No sustituye la atención médica. Las líneas de ayuda están a un toque cuando lo necesites
+
+NOTAS Y CARPETAS (NUEVO)
+- Guarda lo que quieras recordar en Notas, en la pestaña Registros
+- Organiza con carpetas o envía una nota a Soltar
+- Las notas se guardan solo en tu dispositivo y no se envían a ningún sitio
 
 Un hábito para encontrarte contigo a través de tu voz, respetando tu privacidad.

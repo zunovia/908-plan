@@ -1,0 +1,9 @@
+Nuevo aspecto: colores azul violeta, texto más legible.
+
+- Notas y carpetas en Registros. Organiza o envía una nota a Soltar. Se guarda solo en tu dispositivo
+- Empieza desde cómo te sientes: elige una emoción para escribir o hablar
+- Campana para respirar (opcional, desactivada por defecto)
+- Semana/mes en los informes
+- El sonido ambiente solo suena al tocarlo
+- Omite el paso tras grabar y la introducción
+- Corregido: la grabación podía empezar sin querer al salir de la pantalla de grabación

@@ -1,0 +1,9 @@
+A fresh look: blue-violet colors, easier-to-read text.
+
+- Notes and folders in Records. Organize, or send a note to Let go. Stored only on your device
+- Start from how you feel: pick a feeling to write or talk it through
+- Breathing bell (optional, off by default)
+- Week/month switch in Reports
+- Ambient sound plays only when tapped
+- Skip the step after a recording and the intro
+- Fixed: recording could start unintentionally when leaving the recording screen
