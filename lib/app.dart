@@ -17,8 +17,7 @@ import 'features/onboarding/presentation/screens/notification_screen.dart';
 import 'features/onboarding/presentation/screens/first_recording_screen.dart';
 import 'features/home/presentation/screens/home_screen.dart';
 import 'features/recording/presentation/screens/recording_screen.dart';
-import 'features/reports/presentation/screens/weekly_report_screen.dart';
-import 'features/reports/presentation/screens/monthly_report_screen.dart';
+import 'features/reports/presentation/screens/reports_screen.dart';
 import 'features/history/presentation/screens/history_screen.dart';
 import 'features/settings/presentation/screens/settings_screen.dart';
 import 'features/demo/presentation/screens/demo_screen.dart';
@@ -125,7 +124,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/reports',
-            pageBuilder: (_, state) => motionTabPage(state: state, child: const WeeklyReportScreen()),
+            pageBuilder: (_, state) => motionTabPage(state: state, child: const ReportsScreen()),
           ),
           GoRoute(
             path: '/history',
@@ -144,10 +143,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
 
-      // Monthly report (fullscreen)
+      // Monthly report (fullscreen; the same screen as /reports opened on the month)
       GoRoute(
         path: '/reports/monthly',
-        pageBuilder: (_, state) => motionPage(state: state, child: const MonthlyReportScreen()),
+        pageBuilder: (_, state) =>
+            motionPage(state: state, child: const ReportsScreen(initialPeriod: ReportPeriod.month)),
       ),
 
       // Recording (fullscreen)

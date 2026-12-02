@@ -554,5 +554,11 @@
   "rel_vx_feel_kids_title": "Alguma palavra mais próxima? (Você pode continuar sem escolher.)",
   "rel_vx_feel_kids_hint": "Escolha um sentimento e palavras mais próximas aparecerão.",
   "rel_vx_feel_release": "Soltar este sentimento",
-  "rel_vx_feel_talk": "Falar a partir deste sentimento"
+  "rel_vx_feel_talk": "Falar a partir deste sentimento",
+  "report_ambient_sound": "Som ambiente",
+  "report_period_label": "Período",
+  "report_period_week": "Semana",
+  "report_period_month": "Mês",
+  "report_empty_title": "Comece falando por 30 segundos",
+  "report_empty_body": "Quando houver gravações, as mudanças na sua voz aparecerão aqui."
 }

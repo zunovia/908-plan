@@ -687,5 +687,11 @@
   "rel_vx_feel_kids_title": "もう少し近い言葉は？（えらばなくても進めます）",
   "rel_vx_feel_kids_hint": "気持ちをひとつ選ぶと、近い言葉が出ます。",
   "rel_vx_feel_release": "この気持ちを手放す",
-  "rel_vx_feel_talk": "この気持ちから話す"
+  "rel_vx_feel_talk": "この気持ちから話す",
+  "report_ambient_sound": "環境音",
+  "report_period_label": "期間",
+  "report_period_week": "週",
+  "report_period_month": "月",
+  "report_empty_title": "まず30秒話してみましょう",
+  "report_empty_body": "録音がたまると、声の変化がここに並びます。"
 }

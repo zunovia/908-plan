@@ -554,5 +554,11 @@
   "rel_vx_feel_kids_title": "Any closer word? (You can continue without choosing.)",
   "rel_vx_feel_kids_hint": "Choose a feeling and closer words will appear.",
   "rel_vx_feel_release": "Let go of this feeling",
-  "rel_vx_feel_talk": "Talk from this feeling"
+  "rel_vx_feel_talk": "Talk from this feeling",
+  "report_ambient_sound": "Ambient sound",
+  "report_period_label": "Period",
+  "report_period_week": "Week",
+  "report_period_month": "Month",
+  "report_empty_title": "Start by speaking for 30 seconds",
+  "report_empty_body": "Once you have recordings, the changes in your voice will appear here."
 }
