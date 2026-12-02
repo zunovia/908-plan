@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +7,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/theme/app_theme.dart';
+import 'core/update/in_app_update_controller.dart';
+import 'core/update/update_ready_bar.dart';
 import 'core/providers/auth_provider.dart';
 import 'core/notifications/notification_route.dart';
 import 'features/settings/providers/settings_provider.dart';
@@ -196,6 +200,7 @@ class ZeroApp extends ConsumerStatefulWidget {
 
 class _ZeroAppState extends ConsumerState<ZeroApp> {
   late final AppLifecycleListener _lifecycle;
+  Timer? _updateTimer;
 
   @override
   void initState() {
@@ -204,12 +209,20 @@ class _ZeroAppState extends ConsumerState<ZeroApp> {
     // try again in the background each time the app comes back. Never
     // blocks the UI; the splash starts the first attempt.
     _lifecycle = AppLifecycleListener(
-      onResume: () => ref.read(backgroundSignInProvider).ensureSignedIn(),
+      onResume: () {
+        ref.read(backgroundSignInProvider).ensureSignedIn();
+        ref.read(inAppUpdateProvider).recheckDownloaded();
+      },
     );
+    // 新しい版があれば Play の確認画面を出す（起動の画面が落ち着いてから）。
+    _updateTimer = Timer(const Duration(seconds: 3), () {
+      if (mounted) ref.read(inAppUpdateProvider).start();
+    });
   }
 
   @override
   void dispose() {
+    _updateTimer?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }
@@ -280,8 +293,15 @@ class MainShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 「再起動して更新」の帯は、下のタブのある画面にだけ出す（書いている途中の
+    // 画面やダイアログの主ボタンに重ねないため）。
     return Scaffold(
-      body: child,
+      body: Stack(
+        children: [
+          Positioned.fill(child: child),
+          const Positioned(left: 0, right: 0, bottom: 0, child: UpdateReadyBar()),
+        ],
+      ),
       bottomNavigationBar: const ZeroBottomNav(),
     );
   }

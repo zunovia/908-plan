@@ -611,5 +611,8 @@
   "folder_delete_body": "O que fazer com as notas dentro ({count})?",
   "folder_delete_move": "Mover as notas para Sem pasta",
   "folder_delete_remove": "Excluir as notas também",
-  "folder_deleted": "Pasta excluída"
+  "folder_deleted": "Pasta excluída",
+  "update_ready": "Uma nova versão está pronta.",
+  "update_restart": "Reiniciar para atualizar",
+  "update_later": "Mais tarde"
 }

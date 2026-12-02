@@ -1,0 +1,1 @@
+Voxna now tells you inside the app when a new version is available. It downloads in the background while you use the app; when it is ready, tap "Restart to update".

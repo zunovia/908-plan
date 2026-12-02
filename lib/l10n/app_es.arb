@@ -611,5 +611,8 @@
   "folder_delete_body": "¿Qué hacemos con las notas de dentro ({count})?",
   "folder_delete_move": "Mover las notas a Sin carpeta",
   "folder_delete_remove": "Eliminar también las notas",
-  "folder_deleted": "Carpeta eliminada"
+  "folder_deleted": "Carpeta eliminada",
+  "update_ready": "Hay una nueva versión lista.",
+  "update_restart": "Reiniciar para actualizar",
+  "update_later": "Más tarde"
 }

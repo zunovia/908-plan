@@ -760,5 +760,8 @@
   },
   "folder_delete_move": "メモは未分類へ移す",
   "folder_delete_remove": "メモも一緒に消す",
-  "folder_deleted": "フォルダを削除しました"
+  "folder_deleted": "フォルダを削除しました",
+  "update_ready": "新しい版の準備ができました。",
+  "update_restart": "再起動して更新",
+  "update_later": "あとで"
 }

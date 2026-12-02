@@ -611,5 +611,8 @@
   "folder_delete_body": "What should happen to the notes inside ({count})?",
   "folder_delete_move": "Move the notes to Unfiled",
   "folder_delete_remove": "Delete the notes too",
-  "folder_deleted": "Folder deleted"
+  "folder_deleted": "Folder deleted",
+  "update_ready": "A new version is ready.",
+  "update_restart": "Restart to update",
+  "update_later": "Later"
 }

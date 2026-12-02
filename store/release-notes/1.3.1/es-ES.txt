@@ -1,0 +1,1 @@
+Voxna ahora te avisa dentro de la app cuando hay una nueva versión. Se descarga en segundo plano mientras usas la app; cuando esté lista, toca «Reiniciar para actualizar».
