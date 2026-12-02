@@ -64,4 +64,68 @@ void main() {
     expect(homeGreeting(l10n, DateTime(2026, 12, 2, 19)), l10n.home_greeting_evening);
     expect(homeGreeting(l10n, DateTime(2026, 12, 2, 2)), l10n.home_greeting_night);
   });
+
+  for (final size in [const Size(411, 914), const Size(360, 640)]) {
+    testWidgets(
+        'record button is visible above the tab bar without scrolling (${size.width.toInt()}x${size.height.toInt()})',
+        (tester) async {
+      tester.view.physicalSize = size * 2.625;
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      const navHeight = 104.0; // NavigationBar 84 + gesture bar
+      await tester.pumpWidget(ProviderScope(
+        overrides: [homeProvider.overrideWith(() => _Home(const HomeState(streak: 0)))],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          locale: const Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: HomeScreen(),
+            bottomNavigationBar: SizedBox(height: navHeight),
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      final l10n = lookupAppLocalizations(const Locale('ja'));
+      final label = tester.getRect(find.text(l10n.home_record_label));
+      expect(label.bottom, lessThanOrEqualTo(size.height - navHeight));
+      final button = tester.getRect(find.bySemanticsLabel(l10n.home_record_label).first);
+      expect(button.bottom, lessThanOrEqualTo(size.height - navHeight));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  // 横向き・小さい画面・大きい文字・「再起動して更新」の帯（56dp）ありでも、はみ出さない。
+  for (final size in [const Size(640, 360), const Size(914, 411), const Size(320, 480), const Size(360, 640)]) {
+    for (final scale in [1.0, 1.3, 2.0]) {
+      for (final lang in ['ja', 'es']) {
+        testWidgets('no overflow: ${size.width.toInt()}x${size.height.toInt()} x$scale $lang with update bar',
+            (tester) async {
+          tester.view.physicalSize = size * 2.625;
+          tester.view.devicePixelRatio = 2.625;
+          addTearDown(tester.view.reset);
+          await tester.pumpWidget(ProviderScope(
+            overrides: [homeProvider.overrideWith(() => _Home(const HomeState(streak: 3)))],
+            child: MaterialApp(
+              theme: AppTheme.light,
+              locale: Locale(lang),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+                child: child!,
+              ),
+              home: const Scaffold(
+                body: HomeScreen(),
+                bottomNavigationBar: SizedBox(height: 104.0 + 56.0),
+              ),
+            ),
+          ));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  }
 }

@@ -1,0 +1,1 @@
+The record button on the home screen now stays at the bottom of the screen, so you can tap it right away without scrolling.

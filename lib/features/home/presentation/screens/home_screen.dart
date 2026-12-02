@@ -35,86 +35,109 @@ class HomeScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toString();
     final dateText = DateFormat.MMMMEEEEd(locale).format(now);
 
+    // 録音ボタンは画面の下に固定し、上の内容だけをスクロールさせる。
+    // （以前はすべてをスクロールに入れていて、Pixel 6a などでは録音ボタンが
+    // 画面の外にあり、下へスクロールしないと見えなかった。）
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Column(
             children: [
-              // Header: date + greeting, streak pill
-              StaggerIn(
-                index: 0,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            dateText,
-                            style: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            homeGreeting(l10n, now),
-                            style: AppTypography.display.copyWith(color: scheme.onSurface),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    _StreakPill(streak: homeState.streak),
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md + 2),
-              // ZERO score card
-              StaggerIn(
-                index: 1,
-                child: ZeroCard(
-                  padding: const EdgeInsets.all(22),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.md),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        l10n.home_score_title,
-                        style: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant),
+                      // Header: date + greeting, streak pill
+                      StaggerIn(
+                        index: 0,
+                        // 幅が足りない（大きい文字など）ときは、ピルをあいさつの下に送る。
+                        child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.end,
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.sm,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.zero,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    dateText,
+                                    style: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant),
+                                  ),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  Text(
+                                    homeGreeting(l10n, now),
+                                    style: AppTypography.display.copyWith(color: scheme.onSurface),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            _StreakPill(streak: homeState.streak),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: AppSpacing.sm),
-                      const ZeroScoreSection(),
+                      const SizedBox(height: AppSpacing.md + 2),
+                      // ZERO score card
+                      StaggerIn(
+                        index: 1,
+                        child: ZeroCard(
+                          padding: const EdgeInsets.all(22),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.home_score_title,
+                                style: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant),
+                              ),
+                              const SizedBox(height: AppSpacing.sm),
+                              const ZeroScoreSection(),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md + 2),
+                      // Daily prompt
+                      StaggerIn(
+                        index: 2,
+                        child: DailyPromptCard(prompt: getDailyPrompt(l10n, homeState.promptDayNumber)),
+                      ),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.md + 2),
-              // Daily prompt
-              StaggerIn(
-                index: 2,
-                child: DailyPromptCard(prompt: getDailyPrompt(l10n, homeState.promptDayNumber)),
-              ),
-              const SizedBox(height: AppSpacing.md + 2),
-              const SizedBox(height: AppSpacing.lg),
-              // Duration + record button
-              StaggerIn(
-                index: 3,
-                child: Column(
-                  children: [
-                    DurationSelector(
-                      selected: homeState.selectedDuration,
-                      onChanged: (duration) {
-                        ref.read(homeProvider.notifier).setDuration(duration);
-                      },
+              // Duration + record button (always visible). 横向き・小さい画面・大きい
+              // 文字で収まらないときは、画面の 6 割までにしてその中でスクロールする
+              // （はみ出しの例外を出さない）。
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.6),
+                child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.md),
+                  child: StaggerIn(
+                    index: 3,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        DurationSelector(
+                          selected: homeState.selectedDuration,
+                          onChanged: (duration) {
+                            ref.read(homeProvider.notifier).setDuration(duration);
+                          },
+                        ),
+                        const SizedBox(height: AppSpacing.md + 4),
+                        _RecordButton(
+                          label: l10n.home_record_label,
+                          onTap: () => context.push(
+                            '/recording?duration=${homeState.selectedDuration.seconds}',
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    _RecordButton(
-                      label: l10n.home_record_label,
-                      onTap: () => context.push(
-                        '/recording?duration=${homeState.selectedDuration.seconds}',
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],
@@ -150,20 +173,23 @@ class _StreakPill extends StatelessWidget {
         children: [
           Icon(Icons.local_fire_department_outlined, size: 16, color: scheme.onPrimaryContainer),
           const SizedBox(width: 6),
-          streak > 0
-              ? CountUpText(
-                  value: streak,
-                  style: style,
-                  format: (n) => l10n.home_streak_short(n),
-                )
-              : Text(l10n.home_start_today, style: style),
+          // 大きい文字でピルが画面より広くなるときは、中で折り返す。
+          Flexible(
+            child: streak > 0
+                ? CountUpText(
+                    value: streak,
+                    style: style,
+                    format: (n) => l10n.home_streak_short(n),
+                  )
+                : Text(l10n.home_start_today, style: style),
+          ),
         ],
       ),
     );
   }
 }
 
-/// 録音ボタン（92px・薄い輪つき）と下のラベル。
+/// 録音ボタン（80px・薄い輪つき）と下のラベル。
 class _RecordButton extends StatelessWidget {
   const _RecordButton({required this.label, required this.onTap});
 
@@ -182,13 +208,13 @@ class _RecordButton extends StatelessWidget {
           child: GestureDetector(
             onTap: onTap,
             child: Container(
-              width: 92,
-              height: 92,
+              width: 80,
+              height: 80,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: scheme.primary,
                 boxShadow: [
-                  BoxShadow(color: scheme.primaryContainer, spreadRadius: 10),
+                  BoxShadow(color: scheme.primaryContainer, spreadRadius: 8),
                   BoxShadow(
                     color: scheme.primary.withValues(alpha: 0.35),
                     offset: const Offset(0, 12),
@@ -200,7 +226,7 @@ class _RecordButton extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.md + 4),
+        const SizedBox(height: AppSpacing.md),
         Text(
           label,
           style: AppTypography.body.copyWith(

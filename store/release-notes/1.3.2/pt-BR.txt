@@ -1,0 +1,1 @@
+O botão de gravar da tela inicial agora fica fixo na parte de baixo, para você tocar nele sem precisar rolar a tela.

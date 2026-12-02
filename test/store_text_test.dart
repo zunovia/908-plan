@@ -16,6 +16,18 @@ const _banned = <String, List<String>>{
 String _read(String path) => File(path).readAsStringSync().replaceAll('\r\n', '\n');
 
 void main() {
+  test('1.3.2 release notes: 4 languages, within 500 characters, no banned words, no "AI"', () {
+    for (final l in _langs) {
+      final text = _read('store/release-notes/1.3.2/$l.txt').trim();
+      expect(text, isNotEmpty, reason: l);
+      expect(text.runes.length, lessThanOrEqualTo(500), reason: l);
+      for (final w in _banned[l]!) {
+        expect(text.toLowerCase().contains(w.toLowerCase()), isFalse, reason: '$l: $w');
+      }
+      expect(RegExp(r'AI|IA').hasMatch(text), isFalse, reason: '$l mentions AI');
+    }
+  });
+
   test('1.3.1 release notes: 4 languages, within 500 characters, no banned words, no "AI"', () {
     for (final l in _langs) {
       final text = _read('store/release-notes/1.3.1/$l.txt').trim();
@@ -57,7 +69,7 @@ void main() {
     expect(_read('store/metadata/pt-BR/full_description.txt'), contains('NOTAS E PASTAS'));
   });
 
-  test('the pubspec version is 1.3.1+19', () {
-    expect(RegExp(r'^version: 1\.3\.1\+19$', multiLine: true).hasMatch(_read('pubspec.yaml')), isTrue);
+  test('the pubspec version is 1.3.2+20', () {
+    expect(RegExp(r'^version: 1\.3\.2\+20$', multiLine: true).hasMatch(_read('pubspec.yaml')), isTrue);
   });
 }

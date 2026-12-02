@@ -33,27 +33,31 @@ class ZeroScoreSection extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            // Score number (counts up once)
-            if (zeroScore != null)
-              CountUpText(
-                value: zeroScore.score,
-                style: AppTypography.data.copyWith(
-                  fontSize: 56,
-                  fontWeight: FontWeight.w300,
-                  height: 1.1,
-                  color: _scoreColor(zeroScore.score, isDark),
-                ),
-              )
-            else
-              Text(
-                '--',
-                style: AppTypography.data.copyWith(
-                  fontSize: 56,
-                  fontWeight: FontWeight.w300,
-                  height: 1.1,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
+            // Score number (counts up once). 小さい画面・大きい文字では縮めて収める。
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: zeroScore != null
+                    ? CountUpText(
+                        value: zeroScore.score,
+                        style: AppTypography.data.copyWith(
+                          fontSize: 56,
+                          fontWeight: FontWeight.w300,
+                          height: 1.1,
+                          color: _scoreColor(zeroScore.score, isDark),
+                        ),
+                      )
+                    : Text(
+                        '--',
+                        style: AppTypography.data.copyWith(
+                          fontSize: 56,
+                          fontWeight: FontWeight.w300,
+                          height: 1.1,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
               ),
+            ),
             const SizedBox(width: AppSpacing.sm),
             // Stage badge + label
             Flexible(
@@ -73,9 +77,7 @@ class ZeroScoreSection extends ConsumerWidget {
                       _InsufficientDataBadge(isDark: isDark),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      zeroScore != null
-                          ? l10n.score_voice_stability
-                          : l10n.score_show_after_7days,
+                      zeroScore != null ? l10n.score_voice_stability : l10n.score_show_after_7days,
                       style: AppTypography.caption.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontSize: 12,
@@ -89,9 +91,7 @@ class ZeroScoreSection extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         // Convergence ring
-        ringData != null
-            ? ConvergenceRing(data: ringData)
-            : _RingPlaceholder(isDark: isDark),
+        ringData != null ? ConvergenceRing(data: ringData) : _RingPlaceholder(isDark: isDark),
         const SizedBox(height: AppSpacing.xs),
         // Legend row
         _RingLegend(isDark: isDark),
@@ -112,14 +112,12 @@ class ZeroScoreSection extends ConsumerWidget {
 
     return byDay.entries.map((e) {
       final recs = e.value;
-      final avg =
-          (List<double> vals) => vals.reduce((a, b) => a + b) / vals.length;
+      final avg = (List<double> vals) => vals.reduce((a, b) => a + b) / vals.length;
       return DailyMetric(
         date: DateTime.parse(e.key),
         energy: avg(recs.map((r) => r.energy!).toList()),
         clarity: avg(recs.map((r) => r.clarity ?? 0.5).toList()),
-        expressionRange:
-            avg(recs.map((r) => r.expressionRange ?? 0.5).toList()),
+        expressionRange: avg(recs.map((r) => r.expressionRange ?? 0.5).toList()),
         tempo: avg(recs.map((r) => r.tempo ?? 3.0).toList()),
       );
     }).toList()
@@ -160,13 +158,8 @@ class _StageBadge extends StatelessWidget {
     final isZero = stage == 0;
     final bg = isZero
         ? AppColors.chartEnergy(isDark).withValues(alpha: 0.18)
-        : Theme.of(context)
-            .colorScheme
-            .surfaceContainerHighest
-            .withValues(alpha: 0.8);
-    final fg = isZero
-        ? AppColors.chartEnergy(isDark)
-        : Theme.of(context).colorScheme.onSurfaceVariant;
+        : Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.8);
+    final fg = isZero ? AppColors.chartEnergy(isDark) : Theme.of(context).colorScheme.onSurfaceVariant;
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -209,10 +202,7 @@ class _InsufficientDataBadge extends StatelessWidget {
         vertical: 3,
       ),
       decoration: BoxDecoration(
-        color: Theme.of(context)
-            .colorScheme
-            .surfaceContainerHighest
-            .withValues(alpha: 0.5),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
       ),
       child: Text(
@@ -280,8 +270,7 @@ class _PlaceholderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PlaceholderPainter oldDelegate) =>
-      oldDelegate.isDark != isDark;
+  bool shouldRepaint(_PlaceholderPainter oldDelegate) => oldDelegate.isDark != isDark;
 }
 
 class _RingLegend extends StatelessWidget {
@@ -334,11 +323,14 @@ class _RingLegend extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 3),
-                  Text(
-                    item.name,
-                    style: AppTypography.caption.copyWith(
-                      fontSize: 12,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  // とても狭い画面・大きい文字でも、1項目が行より広くならないよう折り返す。
+                  Flexible(
+                    child: Text(
+                      item.name,
+                      style: AppTypography.caption.copyWith(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ],
