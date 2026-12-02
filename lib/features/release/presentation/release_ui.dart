@@ -25,6 +25,7 @@ abstract final class ReleasePaths {
   static const String chat = '/release/chat';
   static const String crisis = '/release/crisis';
   static const String breath = '/release/breath';
+  static const String feelings = '/release/feelings';
 
   /// 書く画面。[voice] は録音 id、[source] は「もう一度手放す」の元の記録、[pending] は「あとで手放す」。
   static String writeWith({String? voice, String? source, String? pending}) {
@@ -43,6 +44,17 @@ abstract final class ReleasePaths {
 
   static String breathWith({String? cardId}) =>
       cardId == null ? breath : Uri(path: breath, queryParameters: {'card': cardId}).toString();
+}
+
+/// 「いまの気持ちから」で選んだ言葉。書く画面・対話へ go_router の extra で渡す。
+class ReleaseFeelingDraft {
+  const ReleaseFeelingDraft({required this.label, this.emotion});
+
+  /// 選んだ言葉（近い言葉があればそれ、無ければ気持ちの名前）。
+  final String label;
+
+  /// 気持ちの種類（記録に残す）。
+  final EmotionTag? emotion;
 }
 
 /// 手放しシーンへ渡す内容（go_router の extra。クエリでも mode/card/emotion/replay/quick を受ける）。

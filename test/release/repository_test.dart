@@ -188,14 +188,35 @@ void main() {
     });
 
     test('pending events: add, list newest first, resolve, delete', () async {
-      final a = await repo.addPendingEvent(1000);
-      final b = await repo.addPendingEvent(2000);
+      final a = (await repo.addPendingEvent(1000)).id;
+      final b = (await repo.addPendingEvent(2000)).id;
       expect(repo.pendingEvents().map((e) => e.id), [b, a]);
       await repo.resolvePendingEvent(a, 's1');
       expect(repo.pendingEvents().map((e) => e.id), [b]);
       expect(repo.pendingEventById(a)!.resolvedSessionId, 's1');
       await repo.deletePendingEvent(b);
       expect(repo.pendingEvents(), isEmpty);
+    });
+
+    test('pending events: a second tap within 2 minutes returns the existing one', () async {
+      final first = await repo.addPendingEvent(clock.millis);
+      expect(first.created, isTrue);
+      clock.millis += 60 * 1000;
+      final again = await repo.addPendingEvent(clock.millis);
+      expect(again.created, isFalse);
+      expect(again.id, first.id);
+      expect(repo.pendingEvents(), hasLength(1));
+      // After the window it is a new one; another source is always new.
+      clock.millis += 2 * 60 * 1000;
+      final later = await repo.addPendingEvent(clock.millis);
+      expect(later.created, isTrue);
+      expect(later.id, isNot(first.id));
+      final other = await repo.addPendingEvent(clock.millis, source: 'other');
+      expect(other.created, isTrue);
+      expect(repo.pendingEvents(), hasLength(3));
+      // A resolved event is no longer pending, so it does not block a new one.
+      await repo.resolvePendingEvent(other.id, 's');
+      expect((await repo.addPendingEvent(clock.millis, source: 'other')).created, isTrue);
     });
 
     test('watch emits on changes', () async {

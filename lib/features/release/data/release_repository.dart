@@ -365,11 +365,23 @@ class ReleaseRepository {
 
   // ---- 待ち行列（あとで手放す） ----
 
-  Future<String> addPendingEvent(int occurredAt, {String source = 'manual'}) async {
+  /// 「あとで手放す」を足す。同じ [source] の未処理イベントが直近 [pendingDedupeWindow] 以内にあれば
+  /// 新しく足さず、その id を返す（連打で同じ行が並ばない）。`created` が false なら既存。
+  Future<({String id, bool created})> addPendingEvent(int occurredAt, {String source = 'manual'}) async {
+    final now = nowMillis();
+    final windowMs = pendingDedupeWindow.inMilliseconds;
+    for (final e in pendingEvents()) {
+      if (e.source == source && e.occurredAt <= now && now - e.occurredAt < windowMs) {
+        return (id: e.id, created: false);
+      }
+    }
     final id = _newId();
     await _db.pending.put(id, PendingEvent(id: id, occurredAt: occurredAt, source: source).toMap());
-    return id;
+    return (id: id, created: true);
   }
+
+  /// 同じ source の「あとで手放す」を 1 件にまとめる時間。
+  static const Duration pendingDedupeWindow = Duration(minutes: 2);
 
   /// 未処理の「あとで手放す」（起きた時刻の新しい順）。
   List<PendingEvent> pendingEvents() {

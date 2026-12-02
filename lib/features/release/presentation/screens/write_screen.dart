@@ -17,7 +17,7 @@ import '../widgets/rel_styles.dart';
 /// Voxna 独自: 録音（[voiceRecordingId]）から入ったときは声の傾向を選択済みのチップとして出す。
 /// 安全: 本文（と自分で足したチップ）は SafetyGate を通す。危機なら保存せず相談窓口へ。
 class WriteScreen extends ConsumerStatefulWidget {
-  const WriteScreen({super.key, this.voiceRecordingId, this.sourceSessionId, this.pendingEventId});
+  const WriteScreen({super.key, this.voiceRecordingId, this.sourceSessionId, this.pendingEventId, this.feeling});
 
   /// 録音（RecordingModel.id）から「この声を手放す」で入った場合。
   final String? voiceRecordingId;
@@ -27,6 +27,9 @@ class WriteScreen extends ConsumerStatefulWidget {
 
   /// 「あとで手放す」から入った場合。
   final String? pendingEventId;
+
+  /// 「いまの気持ちから」で選んだ言葉。記憶チップの選択済みとして入り、気持ちの種類は記録に残る。
+  final ReleaseFeelingDraft? feeling;
 
   @override
   ConsumerState<WriteScreen> createState() => _WriteScreenState();
@@ -59,6 +62,10 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
     final settings = ref.read(releaseSettingsProvider);
     final source = widget.sourceSessionId == null ? null : repo.releaseAgainDraft(widget.sourceSessionId!);
     final event = widget.pendingEventId == null ? null : repo.pendingEventById(widget.pendingEventId!);
+    final feelingLabel = widget.feeling?.label.trim() ?? '';
+    final feelingTag = feelingLabel.isEmpty
+        ? null
+        : (feelingLabel.length > WriteResult.maxTag ? feelingLabel.substring(0, WriteResult.maxTag) : feelingLabel);
     final frequent = repo
         .topMemoryLabels(6)
         .map((e) => e.label)
@@ -67,9 +74,10 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
     _tagOptions = WriteResult.tagOptions(
       defaultTags: relMemoryDefaults(l10n),
       frequentLabels: frequent,
-      sourceTags: source?.tags ?? const [],
+      sourceTags: [...?source?.tags, if (feelingTag != null) feelingTag],
     );
     _selectedTags.addAll(source?.tags ?? const []);
+    if (feelingTag != null && !_selectedTags.contains(feelingTag)) _selectedTags.add(feelingTag);
     _sceneOptions = relSceneDefaults(l10n);
     final sourceScene = source?.scene;
     if (sourceScene != null && !_sceneOptions.contains(sourceScene)) {
@@ -173,6 +181,7 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
           : [...tags.map((t) => relTagLabel(l10n, t)), if (scene != null) scene].join(' / ');
       final args = ReleaseSceneArgs(
         mode: ReleaseMode.WORDS4,
+        emotion: widget.feeling?.emotion,
         trigger: widget.pendingEventId != null ? SessionTrigger.EVENT : SessionTrigger.MANUAL,
         note: result.note,
         tags: result.tags,

@@ -31,6 +31,7 @@ import '../data/release_db.dart';
 import '../data/release_domain.dart';
 import '../data/release_repository.dart';
 import '../data/release_settings_repository.dart';
+import '../domain/content_models.dart' show WheelFile;
 import '../domain/crisis_logic.dart';
 import '../domain/models.dart';
 import '../domain/records.dart';
@@ -148,6 +149,7 @@ class ReleaseSettingsNotifier extends Notifier<ReleaseSettings> {
       _apply((r) => r.setBell(enabled: enabled, minMinutes: minMinutes, maxMinutes: maxMinutes));
   Future<void> pushRecentCardId(String id) => _apply((r) => r.pushRecentCardId(id));
   Future<void> pushRecentReplayId(String id) => _apply((r) => r.pushRecentReplayId(id));
+  Future<void> pushRecentQuoteId(String id) => _apply((r) => r.pushRecentQuoteId(id));
 
   /// 危機判定の時刻を消す（24 時間の相談窓口バナーを閉じる。「すべての記録を削除」用）。
   Future<void> clearLastCrisis() => _apply((r) => r.setLastCrisisAt(0));
@@ -218,6 +220,12 @@ final releaseTodayCardProvider = FutureProvider<TodayCard>((ref) async {
     today: await repo.today(lang),
     date: DateTime.fromMillisecondsSinceEpoch(now),
   );
+});
+
+/// 感情の輪（その言語に無ければ en。読み込み失敗・空は null）。
+final releaseWheelProvider = FutureProvider<WheelFile?>((ref) async {
+  final lang = ref.watch(releaseContentLangProvider);
+  return ref.watch(contentRepositoryProvider).wheel(lang);
 });
 
 /// 危機バナーを出すか（最後の危機判定から 24 時間）。

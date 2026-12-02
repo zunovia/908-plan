@@ -67,7 +67,7 @@ void main() {
     expect(find.byType(WriteScreen), findsOneWidget);
   });
 
-  testWidgets('home shows month count, today card and the big button; button opens write', (tester) async {
+  testWidgets('home shows month count, today card and the entry tiles; the write tile opens write', (tester) async {
     await ReleaseHarness.saveSettings();
     final c = ReleaseHarness.container();
     addTearDown(c.dispose);
@@ -79,7 +79,7 @@ void main() {
 
     expect(find.text(l10n.rel_home_month_count(1)), findsOneWidget);
     expect(find.text(l10n.rel_home_today_card), findsOneWidget);
-    final letGo = find.widgetWithText(FilledButton, l10n.rel_home_letgo);
+    final letGo = find.text(l10n.rel_vx_tile_write);
     expect(letGo, findsOneWidget);
     expect(find.text('返信がない'), findsOneWidget); // 最近の記録
     expect(find.text('人 1'), findsOneWidget); // よく手放した記憶

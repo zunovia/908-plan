@@ -43,14 +43,17 @@ class _CardMsg extends _ChatMessage {
 /// 対話（Luckarise の Chat を移植。端末内の決まった応答のみ。AI・外部送信・報告ボタン・経路表示はなし）。
 /// 危機と判定したら本文は保存されず、相談窓口へ移る。
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key});
+  const ChatScreen({super.key, this.feeling});
+
+  /// 「いまの気持ちから」で選んだ言葉。最初の入力欄に下書きとして入る（自動送信はしない）。
+  final ReleaseFeelingDraft? feeling;
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
 }
 
 class _ChatScreenState extends ConsumerState<ChatScreen> {
-  final TextEditingController _input = TextEditingController();
+  late final TextEditingController _input = TextEditingController(text: widget.feeling?.label ?? '');
   final ScrollController _scroll = ScrollController();
   final List<_ChatMessage> _messages = [];
   bool _sending = false;
@@ -170,7 +173,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final text = _input.text.trim();
     if (text.isEmpty) return;
     _input.clear();
-    _send(text: text);
+    // 気持ちの輪から来て、下書きを直さずに送ったときは、その気持ちの種類も渡す。
+    final feeling = widget.feeling;
+    final unchanged = feeling != null && _messages.isEmpty && text == feeling.label.trim();
+    _send(text: text, emotion: unchanged ? feeling.emotion : null);
   }
 
   @override

@@ -59,6 +59,10 @@ class ReleaseSettingsRepository {
   Future<ReleaseSettings> pushRecentReflectionId(String id) =>
       update((s) => s.copyWith(recentReflectionIds: RecentIds.push(s.recentReflectionIds, id)));
 
+  /// 完了画面の短い言葉（直近 30 件を覚える）。
+  Future<ReleaseSettings> pushRecentQuoteId(String id) =>
+      update((s) => s.copyWith(recentQuoteIds: RecentIds.push(s.recentQuoteIds, id, maxSize: 30)));
+
   /// 「手放す言葉」（空・前後の空白を除き、最大 8 語・1 語 24 文字）。空リストで既定に戻す。
   Future<ReleaseSettings> setCustomWords(List<String> words) =>
       update((s) => s.copyWith(customWords: CustomWords.normalize(words)));

@@ -9,6 +9,7 @@ import '../../domain/records.dart';
 import '../../providers/release_providers.dart';
 import '../release_ui.dart';
 import '../widgets/rel_app_bar.dart';
+import '../widgets/rel_empty_card.dart';
 import '../widgets/rel_styles.dart';
 import '../widgets/record_card.dart';
 
@@ -79,8 +80,8 @@ class _RecordsScreenState extends ConsumerState<RecordsScreen> {
             const SizedBox(height: AppSpacing.sm),
             if (records.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
-                child: Text(l10n.rel_records_empty, style: RelStyles.body.copyWith(color: p.subText)),
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                child: RelEmptyCard(message: l10n.rel_records_empty),
               ),
             for (final r in filtered) ...[
               RecordCard(

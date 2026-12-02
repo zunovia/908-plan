@@ -22,6 +22,7 @@ class ReleaseSettings {
     this.recentReplayIds = const [],
     this.recentCardIds = const [],
     this.recentReflectionIds = const [],
+    this.recentQuoteIds = const [],
     this.customWords = const [],
     this.releaseTool = 'set',
     this.ownTools = const [],
@@ -68,6 +69,9 @@ class ReleaseSettings {
   final List<String> recentReplayIds;
   final List<String> recentCardIds;
   final List<String> recentReflectionIds;
+
+  /// 完了画面に出した短い言葉の id（直近。重ならないように選ぶ）。
+  final List<String> recentQuoteIds;
 
   /// ユーザーが書き換えた「手放す言葉」。空なら words.json の既定。
   final List<String> customWords;
@@ -120,6 +124,7 @@ class ReleaseSettings {
     List<String>? recentReplayIds,
     List<String>? recentCardIds,
     List<String>? recentReflectionIds,
+    List<String>? recentQuoteIds,
     List<String>? customWords,
     String? releaseTool,
     List<String>? ownTools,
@@ -155,6 +160,7 @@ class ReleaseSettings {
       recentReplayIds: recentReplayIds ?? this.recentReplayIds,
       recentCardIds: recentCardIds ?? this.recentCardIds,
       recentReflectionIds: recentReflectionIds ?? this.recentReflectionIds,
+      recentQuoteIds: recentQuoteIds ?? this.recentQuoteIds,
       customWords: customWords ?? this.customWords,
       releaseTool: releaseTool ?? this.releaseTool,
       ownTools: ownTools ?? this.ownTools,
@@ -192,6 +198,7 @@ class ReleaseSettings {
         'recentReplayIds': RecentIds.encode(recentReplayIds),
         'recentCardIds': RecentIds.encode(recentCardIds),
         'recentReflectionIds': RecentIds.encode(recentReflectionIds),
+        'recentQuoteIds': RecentIds.encode(recentQuoteIds),
         'customWords': CustomWords.encode(customWords),
         'releaseTool': releaseTool,
         'ownTools': OwnTools.encode(ownTools),
@@ -237,6 +244,7 @@ class ReleaseSettings {
       recentReplayIds: RecentIds.decode(sn('recentReplayIds')),
       recentCardIds: RecentIds.decode(sn('recentCardIds')),
       recentReflectionIds: RecentIds.decode(sn('recentReflectionIds')),
+      recentQuoteIds: RecentIds.decode(sn('recentQuoteIds')),
       customWords: CustomWords.decode(sn('customWords')),
       releaseTool: s('releaseTool', d.releaseTool),
       ownTools: OwnTools.decode(sn('ownTools')),

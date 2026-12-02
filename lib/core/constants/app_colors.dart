@@ -60,6 +60,31 @@ abstract final class AppColors {
   static const darkChartExpression = darkSuccess;
   static const darkChartTempo = Color(0xFFF0A6C8);
 
+  // ---- 気持ちの色（感情の輪の点・選択枠。装飾なので 3:1 以上。文字には使わない）----
+  /// 順に: 悲しい・怒り・こわい・不安・自分を責める・疲れた・穏やか。
+  static const lightEmotion = <String, Color>{
+    'sad': Color(0xFF4F73AE),
+    'angry': Color(0xFFC0573E),
+    'scared': Color(0xFF7A5BB0),
+    'anxious': Color(0xFFA9741A),
+    'guilty': Color(0xFFA0577A),
+    'tired': Color(0xFF6E7480),
+    'calm': Color(0xFF2D7B72),
+  };
+  static const darkEmotion = <String, Color>{
+    'sad': Color(0xFF8FAEDD),
+    'angry': Color(0xFFE58A72),
+    'scared': Color(0xFFB79BE0),
+    'anxious': Color(0xFFE0B25A),
+    'guilty': Color(0xFFD88BB0),
+    'tired': Color(0xFFA3A9B5),
+    'calm': Color(0xFF6FC5B8),
+  };
+
+  /// 感情の輪の核の色（未知の id は主色）。
+  static Color emotion(String coreId, {required bool dark, required Color fallback}) =>
+      (dark ? darkEmotion : lightEmotion)[coreId] ?? fallback;
+
   // ---- 明暗で選ぶ入口（ColorScheme を持たない場所・Painter 用）----
   static Color chartEnergy(bool dark) => dark ? darkChartEnergy : lightChartEnergy;
   static Color chartClarity(bool dark) => dark ? darkChartClarity : lightChartClarity;

@@ -12,6 +12,7 @@ import 'screens/breath_screen.dart';
 import 'screens/chat_screen.dart';
 import 'screens/crisis_screen.dart';
 import 'screens/done_screen.dart';
+import 'screens/feelings_screen.dart';
 import 'screens/records_screen.dart';
 import 'screens/release_home_screen.dart';
 import 'screens/release_intro_screen.dart';
@@ -63,6 +64,7 @@ GoRoute releaseTabRoute({
           voiceRecordingId: _q(s, 'voice'),
           sourceSessionId: _q(s, 'source'),
           pendingEventId: _q(s, 'pending'),
+          feeling: s.extra is ReleaseFeelingDraft ? s.extra! as ReleaseFeelingDraft : null,
         ),
       ),
       full('scene', (s) {
@@ -73,7 +75,8 @@ GoRoute releaseTabRoute({
       full('quick', (_) => const ReleaseSceneScreen(args: ReleaseSceneArgs.quick())),
       full('done', (s) => DoneScreen(sessionId: _q(s, 'session') ?? '')),
       full('records', (_) => const RecordsScreen()),
-      full('chat', (_) => const ChatScreen()),
+      full('feelings', (_) => const FeelingsScreen()),
+      full('chat', (s) => ChatScreen(feeling: s.extra is ReleaseFeelingDraft ? s.extra! as ReleaseFeelingDraft : null)),
       full('crisis', (s) => CrisisScreen(abuse: s.uri.queryParameters['abuse'] == '1')),
       full(
         'breath',

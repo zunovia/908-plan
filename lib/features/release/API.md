@@ -47,6 +47,7 @@ pubspec: `crypto: ^3.0.3`, `flutter_tts: 4.2.3`（4.2.4 以降は Kotlin 2.2.20 
 | `releaseCrisisBannerProvider` | `Provider<bool>` | 最後の危機判定から 24 時間以内 |
 | `releaseFreeTextAllowedProvider` | `FutureProvider<bool>` | その言語に crisis.json がある（無ければ自由入力を出さない：対話・書く） |
 | `releaseWordSetProvider` | `FutureProvider<ReleaseWordSet>` | 手放しシーンの言葉の組 |
+| `releaseWheelProvider` | `FutureProvider<WheelFile?>` | 感情の輪（ja/en のみ。es/pt は en） |
 
 ### ReleaseSettingsNotifier（`ref.read(releaseSettingsProvider.notifier)`）
 すべて `Future<void>`。保存後に state が更新される（他経路の保存も watch で反映）。
@@ -54,7 +55,7 @@ pubspec: `crypto: ^3.0.3`, `flutter_tts: 4.2.3`（4.2.4 以降は Kotlin 2.2.20 
 `setBreathPattern(int in, int hold, int out)`, `setQuietHours(String start, String end)`（"HH:mm"）,
 `setPauseUntil(int epochMillis)`, `pauseOneWeek()`, `cancelPause()`, `setReplayMode(ReplayMode)`,
 `acceptDisclaimer()`（初回説明の同意＝今の時刻）, `setCustomWords(List<String>)`, `setReleaseTool(String id)`,
-`setOwnTools(List<String>)`, `setKeepNotes(bool)`, `setTriggerCues(List<TriggerCue>)`, `setTriggerSentence(String)`,
+`setOwnTools(List<String>)`, `setBell({bool? enabled, int? minMinutes, int? maxMinutes})`（ひと息のベル。間隔は 15〜1440 分、下限<=上限にそろえる）, `pushRecentQuoteId(String)`, `setKeepNotes(bool)`, `setTriggerCues(List<TriggerCue>)`, `setTriggerSentence(String)`,
 `setCheckinMorning({bool? enabled, String? time})`, `setCheckinEvening({bool? enabled, String? time})`,
 `setZeroDay({bool? enabled, String? time})`, `pushRecentCardId(String)`, `pushRecentReplayId(String)`, `void reload()`。
 
@@ -82,6 +83,9 @@ pubspec: `crypto: ^3.0.3`, `flutter_tts: 4.2.3`（4.2.4 以降は Kotlin 2.2.20 
 | checkinMorningEnabled / checkinMorningTime | bool / String | false / "07:30" |
 | checkinEveningEnabled / checkinEveningTime | bool / String | false / "21:00" |
 | zeroDayEnabled / zeroDayTime | bool / String | false / "20:00" |
+| bellEnabled | bool | false（ひと息のベル。ID 2200〜2207、タップで /release/breath） |
+| bellMinMinutes / bellMaxMinutes | int | 90 / 240 |
+| recentQuoteIds | List<String> | []（完了画面の短い言葉。直近 30 件） |
 
 `ReleaseSettingsRepository`（同名の setter 群は `Future<ReleaseSettings>` を返す）: `ReleaseSettings get current`, `Stream<ReleaseSettings> watch()`, `save(ReleaseSettings)`, `update(ReleaseSettings Function(ReleaseSettings))`, `setDisclaimerAcceptedAt(int?)`, `setLastCrisisAt(int)`, `pushRecentReflectionId(String)`, `reset()`。
 
@@ -116,7 +120,9 @@ int todayCount();  bool isTodayEmpty();                       // todayCount = �
 Map<DateTime, int> countsByDay(DateTime from, DateTime to);   // 完了セッション数。キー DateTime(y,m,d)
 List<({String tag, int count})> frequentTags({int limit = 8});
 List<({String label, int count})> topMemoryLabels(int n);     // 書く画面のチップ候補
-Future<String> addPendingEvent(int occurredAt, {String source = 'manual'});
+Future<({String id, bool created})> addPendingEvent(int occurredAt, {String source = 'manual'});
+// 同じ source の未処理イベントが直近 2 分（ReleaseRepository.pendingDedupeWindow）以内にあれば新しく足さず
+// その id を返す（created=false）。取り消し（deletePendingEvent）は created=true のときだけ行う。
 List<PendingEvent> pendingEvents();  PendingEvent? pendingEventById(String id);
 Future<void> resolvePendingEvent(String id, String sessionId);
 Future<void> deletePendingEvent(String id);
@@ -166,6 +172,9 @@ Future<ReleaseDomain> domain();
 主なモデル（`domain/content_models.dart`）: `WordsFile{four, items, idsToText(ids), textFor(id)}`, `ChildItem{id,text,night}`, `SurrenderItem{id,text,night}`, `NoteItem`, `TodayItem`, `NotificationItem{id,slot,text}`, `ReplayItem{id,category,text,slot?}`, `CardItem{id,kind,emotions,triggers,scenes,text,prompt?,repeat?,words,breath?,preScene?,lang}`, `Reflection`, `Affirmation`, `FaqItem`, `Lexicon`, `Triggers`, `CrisisLexicon`, `WheelFile/WheelCore/WheelChild{id,label,emotion}`, `QuoteItem{id,text,source}`, `Helplines{countries, fallbackUrl, countryCodes, country(code)}`, `HelplineCountry{code, lines}`, `HelplineEntry{id, name, number, sms?, hours, kind("CRISIS"/"ABUSE")}`, `LocalizedText{en, ja, es?, pt?, forLang(AppLang)}`（無い言語は en）。
 
 ## 6. ドメイン（純 Dart）
+
+- `quote_pick.dart`: `QuotePicker.pick(items, {required String seed, List<String> recentIds})`。seed（セッション id）から決まる（FNV-1a）。recentIds に無いものを優先、全部が直近なら最新 1 つだけ避ける。完了画面が使う。
+- 画面へ渡す下書き: `ReleaseFeelingDraft{label, emotion?}`（`presentation/release_ui.dart`）。`/release/feelings` から `/release/write`・`/release/chat` へ go_router の `extra` で渡す。write は選択済みの記憶チップとして入れ、emotion はシーンの `ReleaseSceneArgs.emotion` に渡す。chat は入力欄の下書き（自動送信しない）。
 
 - `models.dart`: `AppLang{en,ja,es,pt; code; fromTag()}`, `contentLangFor(localeCode, systemLanguageCode)`, `CardKind`, `EmotionTag`(+`priority`), `ReplayMode`, `RouteId{RULE}`, `SafetyLevel{OK,CRISIS_SOFT,CRISIS}`, `Scene`, `SessionKind`, `SessionTrigger{MANUAL,QUICK,TIME,EVENT,WEARABLE}`, `TriggerKind`, `TriggerCue{timed; encode/decode}`, `LoopSpeed{OFF,SLOW(2500),NORMAL(1600),FAST(1000); intervalMillis; fromSetting(); settingValue}`, `TimeRules{isNightHour, epochDay(DateTime), dateOfEpochDay(int), epochDayOfMillis}`, `TimeText{parse→({hour,minute})?, format}`, `RecentIds`, `CustomWords`, `enumByName()`。
 - `release_tools.dart`（`own_tools.dart` を export）:
